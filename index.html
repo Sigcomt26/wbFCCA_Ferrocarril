@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ferrocarril Central Andino · Propuesta de rediseño</title>
+  <meta name="description" content="Propuesta de rediseño web para Ferrocarril Central Andino S.A. (FCCA): el ferrocarril más alto de América." />
+  <link rel="icon" href="assets/isotipo.png" />
+
+  <!-- Tipografías de la marca (Sora para títulos, Plus Jakarta Sans para texto) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css?v=10" />
+</head>
+<body class="is-loading">
+
+  <!-- ====================================================== -->
+  <!-- 1. PANTALLA DE CARGA ANIMADA                            -->
+  <!--    El tren recorre la vía mientras la altitud sube      -->
+  <!--    de 0 a 4,781 msnm (Estación Galera).                 -->
+  <!-- ====================================================== -->
+  <div class="loader" id="loader" aria-live="polite" aria-label="Cargando">
+    <div class="loader__panel loader__panel--top"></div>
+    <div class="loader__panel loader__panel--bottom"></div>
+
+    <div class="loader__content">
+      <img class="loader__mark" src="assets/isotipo.png" alt="FCCA" />
+      <p class="loader__eyebrow">Ferrocarril Central Andino</p>
+
+      <!-- Vía + tren animado (SVG) -->
+      <svg class="loader__track" viewBox="0 0 600 70" aria-hidden="true">
+        <path class="track-line" d="M0 55 H600" />
+        <path class="track-ties" d="M0 55 H600" />
+        <path class="track-progress" id="trackProgress" d="M0 55 H600" />
+        <g id="loaderTrain" class="loader__train">
+          <rect x="-58" y="24" width="22" height="22" rx="4" fill="#d4453b" />
+          <rect x="-34" y="24" width="22" height="22" rx="4" fill="#faf5ee" />
+          <rect x="-10" y="20" width="30" height="26" rx="5" fill="#bb2d24" />
+          <rect x="4" y="26" width="10" height="9" rx="2" fill="#f4c400" />
+          <circle cx="-46" cy="50" r="4" fill="#faf5ee" /><circle cx="-24" cy="50" r="4" fill="#faf5ee" />
+          <circle cx="0" cy="50" r="4" fill="#faf5ee" /><circle cx="14" cy="50" r="4" fill="#faf5ee" />
+        </g>
+      </svg>
+
+      <div class="loader__meta">
+        <div class="loader__altitude"><span id="loaderAlt">0</span><small> msnm</small></div>
+        <div class="loader__percent"><span id="loaderPct">0</span>%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================== -->
+  <!-- 2. NAVEGACIÓN                                           -->
+  <!-- ====================================================== -->
+  <header class="nav" id="nav">
+    <!-- Barra superior: redes sociales (enlaces de ejemplo, reemplazar por los oficiales) -->
+    <div class="topbar">
+      <p class="topbar__msg"><span class="topbar__dot"></span>Próximamente · Nueva ruta urbana Lima ⇄ Chosica</p>
+      <div class="topbar__social">
+        <span class="topbar__label">Síguenos</span>
+        <ul class="social">
+          <li><a class="social__a social__a--fb" href="#" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
+          <li><a class="social__a social__a--ig" href="#" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a></li>
+          <li><a class="social__a social__a--yt" href="#" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a></li>
+          <li><a class="social__a social__a--in" href="#" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <a class="nav__brand" href="#inicio" aria-label="FCCA - Inicio">
+      <img src="assets/isotipo.png" alt="" />
+      <span><strong>FCCA</strong><small>Ferrocarril Central Andino</small></span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Principal">
+      <a href="#inicio" class="is-active">Inicio</a>
+      <a href="#proyecto">Proyecto Chosica</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#coches">Nuestros coches</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#contacto" class="btn btn--gold btn--sm nav__cta">Reservar viaje</a>
+    </nav>
+
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ==================================================== -->
+<!-- HERO SLIDER (2 BANNERS: CHOSICA Y TURÍSTICO)         -->
+<!-- ==================================================== -->
+<section class="hero" id="inicio">
+  <div class="hero__slider">
+    
+    <!-- SLIDE 1: RUTA CHOSICA -->
+    <div class="hero__slide is-active" id="slide-1">
+      <div class="hero__bg" data-parallax="0.25">
+        <video class="hero__media" id="heroVideo1" autoplay muted playsinline preload="auto" poster="assets/hero-poster.jpg">
+          <source src="assets/hero.webm" type="video/webm" />
+          <source src="assets/hero.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="hero__shade"></div>
+      <div class="hero__grain"></div>
+
+      <div class="hero__inner">
+        <p class="eyebrow eyebrow--light reveal"><span class="dot"></span> Próximamente · Lima ⇄ Chosica</p>
+        <h1 class="hero__title">
+          Conoce nuestra futura ruta a Chosica,<br />
+          <em>el futuro sobre rieles</em>
+        </h1>
+        <p class="hero__lead reveal">
+          Un transporte moderno, rápido y sostenible para transformar la movilidad capitalina.
+        </p>
+        <div class="hero__actions reveal">
+          <a href="#proyecto" class="btn btn--gold">Conocer el proyecto <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#nosotros" class="btn btn--ghost">Sobre nosotros</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: RUTA TURÍSTICA LIMA - HUANCAYO -->
+    <div class="hero__slide hero__slide--wide" id="slide-2">
+      <div class="hero__bg" data-parallax="0.25">
+        <video class="hero__media" id="heroVideo2" autoplay muted playsinline preload="auto">
+          <source src="assets/rutas1-web.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="hero__shade"></div>
+      <div class="hero__grain"></div>
+
+      <div class="hero__inner">
+        <p class="eyebrow eyebrow--light reveal"><span class="dot"></span> Lima · Huancayo · Lima</p>
+        <h1 class="hero__title">
+          El tren más alto de América,<br />
+          <em>a tu alcance</em>
+        </h1>
+        <p class="hero__lead reveal">
+          Una experiencia andina inolvidable cruzando los Andes peruanos a bordo de nuestro ferrocarril.
+        </p>
+        <div class="hero__actions reveal">
+          <a href="#contacto" class="btn btn--gold">Reservar viaje <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="#nosotros" class="btn btn--ghost">Conoce más</a>
+        </div>
+      </div>
+
+      <!-- Franja de estadísticas SOLO para el segundo banner (Huancayo) -->
+      <div class="hero__stats reveal">
+        <div class="stat"><b data-count="4781" data-sep=",">4,781</b><span>msnm · Estación Galera</span></div>
+        <div class="stat"><b data-count="69">69</b><span>Túneles</span></div>
+        <div class="stat"><b data-count="58">58</b><span>Puentes</span></div>
+        <div class="stat"><b data-count="6">6</b><span>Zig-zags</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FLECHAS DE NAVEGACIÓN LATERALES -->
+  <button class="hero__nav hero__nav--prev" id="heroPrev" aria-label="Anterior slide">
+    &#10094;
+  </button>
+  <button class="hero__nav hero__nav--next" id="heroNext" aria-label="Siguiente slide">
+    &#10095;
+  </button>
+
+  <!-- PUNTOS / INDICADORES -->
+  <div class="hero__dots">
+    <button class="hero__dot is-active" data-slide="0" aria-label="Ir al slide 1"></button>
+    <button class="hero__dot" data-slide="1" aria-label="Ir al slide 2"></button>
+  </div>
+
+  <!-- ÚNICO BOTÓN DE PAUSA GLOBAL -->
+  <button class="hero__toggle" id="videoToggle" type="button" aria-label="Pausar video">
+    <span class="ic-pause"></span>
+  </button>
+
+  <a href="#nosotros" class="hero__scroll" aria-label="Desplazar hacia abajo"><span></span></a>
+</section>
+
+    <!-- Cinta de ruta: estaciones con altitud; la velocidad reacciona al scroll -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__view">
+        <div class="marquee__track" id="marqueeTrack">
+          <div class="marquee__group"><span class="st"><em>01</em><b>Lima</b><small>150 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="st"><em>02</em><b>Chosica</b><small>860 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="st"><em>03</em><b>Ticlio</b><small>4,818 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="st"><em>04</em><b>Galera</b><small>4,781 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="st"><em>05</em><b>La Oroya</b><small>3,745 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="st"><em>06</em><b>Jauja</b><small>3,390 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="st"><em>07</em><b>Huancayo</b><small>3,260 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
+          <div class="marquee__group"><span class="st"><em>01</em><b>Lima</b><small>150 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="st"><em>02</em><b>Chosica</b><small>860 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="st"><em>03</em><b>Ticlio</b><small>4,818 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="st"><em>04</em><b>Galera</b><small>4,781 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="st"><em>05</em><b>La Oroya</b><small>3,745 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="st"><em>06</em><b>Jauja</b><small>3,390 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="st"><em>07</em><b>Huancayo</b><small>3,260 m</small></span><span class="st-sep"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </div>
+      <span class="marquee__rail"><i></i></span>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- PROYECTO: RUTA URBANA LIMA – CHOSICA                  -->
+    <!-- ==================================================== -->
+    <section class="section project" id="proyecto">
+      <div class="container project__intro">
+        <p class="eyebrow reveal"><span class="dot"></span> Próximamente · Proyecto Lima ⇄ Chosica</p>
+        <h2 class="title reveal">La nueva ruta urbana<br />que conectará Lima con Chosica</h2>
+        <p class="reveal">
+          Un servicio ferroviario de pasajeros pensado para la movilidad diaria de la capital: aprovechar el corredor del Ferrocarril Central para ofrecer a miles de familias un viaje más rápido, previsible y cómodo, lejos del tráfico de la Carretera Central.
+        </p>
+      </div>
+
+      <div class="container svc">
+        <div class="qcard qcard--cargo reveal" style="--d:0s">
+          <svg class="qcard__stroke" aria-hidden="true"><path pathLength="1" /></svg>
+          <i><svg viewBox="0 0 24 24"><path class="dr" pathLength="1" d="M3 12h4l3-7 4 14 3-7h4"/></svg></i>
+          <b>Menos tráfico, más tiempo</b><span>Una alternativa de transporte masivo que descongestiona las vías y reduce los tiempos de viaje entre Lima y Chosica.</span>
+        </div>
+        <div class="qcard qcard--tour reveal" style="--d:.12s">
+          <svg class="qcard__stroke" aria-hidden="true"><path pathLength="1" /></svg>
+          <i><svg viewBox="0 0 24 24"><path class="dr" pathLength="1" d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><circle class="dr" pathLength="1" cx="12" cy="11" r="2.4"/></svg></i>
+          <b>Movilidad sostenible</b><span>Un transporte masivo que ayuda a reducir las emisiones del tráfico urbano y a tener una ciudad más limpia.</span>
+        </div>
+        <div class="qcard qcard--corp reveal" style="--d:.24s">
+          <svg class="qcard__stroke" aria-hidden="true"><path pathLength="1" /></svg>
+          <i><svg viewBox="0 0 24 24"><path class="dr" pathLength="1" d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path class="dr" pathLength="1" d="M8.5 12l2.5 2.5 4.5-5"/></svg></i>
+          <b>Seguro y moderno</b><span>Coches modernos, estaciones accesibles y operación con estándares de seguridad ferroviaria.</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="route reveal">
+          <div class="route__line">
+            <div class="route__stop"><i></i><b>Lima</b><small>150 msnm</small></div>
+            <div class="route__track">
+              <span class="route__rail"></span>
+              <span class="route__km"><b>≈ 40 km</b> de recorrido</span>
+              <svg class="route__train" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3l2 3h-2l-2-3H9l-2 3H5l2-3a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm0 3v5h10V6zm1.5 8.5a1.2 1.2 0 1 0 0 .01zm7 0a1.2 1.2 0 1 0 0 .01z"/></svg>
+            </div>
+            <div class="route__stop route__stop--end"><i></i><b>Chosica</b><small>860 msnm</small></div>
+          </div>
+          <ul class="route__facts">
+            <li><b>Valle del Rímac</b><span>Recorrido por el corredor histórico del Ferrocarril Central.</span></li>
+            <li><b>≈ 40 km · +710 m</b><span>De recorrido y de ascenso desde Lima hasta Chosica, en la entrada a la sierra.</span></li>
+            <li><b>Movilidad urbana</b><span>Servicio pensado para el viaje diario de pasajeros.</span></li>
+            <li><b>Nueva ruta de FCCA</b><span>Se suma a la operación de carga y a la ruta turística a Huancayo.</span></li>
+          </ul>
+          <a href="#contacto" class="btn btn--gold route__cta">Quiero más información <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================== -->
+    <!-- 4. NOSOTROS                                           -->
+    <!-- ==================================================== -->
+    <section class="section about" id="nosotros">
+      <div class="container about__grid">
+        <div class="about__media reveal">
+          <div class="about__frame">
+            <video class="about__video" autoplay muted loop playsinline preload="auto" poster="assets/locomotora-fcca.jpg" aria-label="Locomotora 1001 de FCCA recorriendo los Andes" data-parallax-img>
+              <source src="assets/about-andes.webm" type="video/webm" />
+              <source src="assets/about-andes.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="about__badge">
+            <img src="assets/isotipo.png" alt="" />
+            <span>Red ferroviaria<br /><b>Turismo, Carga y Movilidad Urbana</b></span>
+          </div>
+        </div>
+
+        <div class="about__text">
+          <p class="eyebrow reveal"><span class="dot"></span> Nosotros</p>
+          <h2 class="title reveal">Ingeniería de altura,<br />visión de futuro</h2>
+          <p class="reveal">
+            En <strong>Ferrocarril Central Andino S.A.</strong> impulsamos la <strong>nueva ruta urbana Lima – Chosica</strong>, un proyecto integral diseñado para descongestionar el tráfico de la capital y ofrecer un transporte moderno, seguro, ecológico y eficiente.
+          </p>
+          <p class="reveal">
+            Además, seguimos operando el emblemático Ferrocarril Central con su ruta turística Lima – Huancayo – Lima, el más alto de América y el segundo más alto del mundo, así como el transporte masivo de carga.
+          </p>
+        </div>
+      </div>
+
+            <!-- Servicios: cards con borde que se dibuja y íconos animados -->
+      <div class="container svc">
+        <a href="#contacto" class="qcard qcard--cargo reveal" style="--d:0s">
+          <svg class="qcard__stroke" aria-hidden="true"><path pathLength="1" /></svg>
+          <i><svg viewBox="0 0 24 24"><path class="dr" pathLength="1" d="M3 6h12v10H3z"/><path class="dr" pathLength="1" d="M15 9h4l2 3v4h-6"/><circle class="dr" pathLength="1" cx="7" cy="18" r="1.6"/><circle class="dr" pathLength="1" cx="17" cy="18" r="1.6"/></svg></i>
+          <b>Transporte de carga</b><span>Logística ferroviaria para la minería y la industria del centro del país.</span>
+          <em class="qcard__go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em>
+        </a>
+        <a href="#coches" class="qcard qcard--tour reveal" style="--d:.12s">
+          <svg class="qcard__stroke" aria-hidden="true"><path pathLength="1" /></svg>
+          <i><svg viewBox="0 0 24 24"><path class="dr" pathLength="1" d="M3 19l6-10 4 6 2-3 6 7z"/><circle class="dr" pathLength="1" cx="17" cy="6" r="2"/></svg></i>
+          <b>Pasajeros y turismo</b><span>Coches clásicos y turísticos para recorrer los Andes con comodidad.</span>
+          <em class="qcard__go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em>
+        </a>
+        <a href="#contacto" class="qcard qcard--corp reveal" style="--d:.24s">
+          <svg class="qcard__stroke" aria-hidden="true"><path pathLength="1" /></svg>
+          <i><svg viewBox="0 0 24 24"><path class="dr" pathLength="1" d="M4 8h16v11H4z"/><path class="dr" pathLength="1" d="M9 8V5.5h6V8M4 13h16"/></svg></i>
+          <b>Servicios corporativos</b><span>Viajes a medida para empresas, eventos y grupos.</span>
+          <em class="qcard__go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em>
+        </a>
+      </div>
+
+      <!-- Perfil de altitud animado (se dibuja al hacer scroll) -->
+      <div class="container profile reveal">
+        <div class="profile__head">
+          <h3>Ruta turística Lima – Huancayo · Perfil de altitud</h3>
+          <p>Del nivel del mar a más de 4,700 metros: así sube el Ferrocarril Central.</p>
+        </div>
+        <svg class="profile__svg" id="profileSvg" viewBox="0 0 1000 260" preserveAspectRatio="none" aria-label="Perfil de altitud de la ruta">
+          <defs>
+            <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#bb2d24" stop-opacity=".35" />
+              <stop offset="1" stop-color="#bb2d24" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path class="profile__area" d="M0 240 C120 235 200 200 300 150 S470 40 560 28 S700 120 780 160 S920 190 1000 180 V260 H0 Z" fill="url(#gArea)" />
+          <path class="profile__line" id="profileLine" d="M0 240 C120 235 200 200 300 150 S470 40 560 28 S700 120 780 160 S920 190 1000 180" />
+        </svg>
+        <div class="profile__labels">
+          <span style="left:2%">Lima<small>150 msnm</small></span>
+          <span style="left:56%" class="is-peak">Galera<small>4,781 msnm</small></span>
+          <span style="left:96%">Huancayo<small>3,250 msnm</small></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================== -->
+    <!-- 5. NUESTROS COCHES                                    -->
+    <!-- ==================================================== -->
+    <section class="section coaches" id="coches">
+      <div class="container">
+        <div class="coaches__head">
+          <p class="eyebrow eyebrow--light reveal"><span class="dot"></span> Nuestros coches</p>
+          <h2 class="title title--light reveal">Dos formas de viajar,<br />una misma travesía</h2>
+        </div>
+
+        <!-- Pestañas -->
+        <div class="tabs reveal" role="tablist">
+          <button class="tab is-active" role="tab" data-tab="clasicos" aria-selected="true">Coches clásicos</button>
+          <button class="tab" role="tab" data-tab="turisticos" aria-selected="false">Coches turísticos</button>
+          <span class="tabs__pill" id="tabsPill"></span>
+        </div>
+
+        <!-- Panel: Coches clásicos -->
+        <div class="panel is-active" id="panel-clasicos">
+          <article data-stroke class="coach-card tilt" style="--stripe:#7e1e18">
+            <svg class="qcard__stroke" aria-hidden="true"><path pathLength="1" /></svg>
+            <div class="coach-card__art">
+              <img class="coach-img" src="assets/coche-clasico-1.jpg" alt="Coche clásico de FCCA recorriendo los Andes con pasajeros asomados a la baranda" loading="lazy" width="862" height="642" />
+            </div>
+            <div class="coach-card__body">
+              <span class="chip">Clásico</span>
+              <h3>Coche Clásico</h3>
+              <p>La esencia del viaje ferroviario tradicional: ventanales amplios, ambiente cálido y el ritmo pausado de los Andes.</p>
+              <ul class="ticks"><li>Asientos cómodos con vista panorámica</li><li>Atención a bordo durante todo el recorrido</li><li>Ideal para viajes en familia</li></ul>
+            </div>
+          </article>
+
+          <article data-stroke class="coach-card coach-card--alt tilt" style="--stripe:#bb2d24">
+            <svg class="qcard__stroke" aria-hidden="true"><path pathLength="1" /></svg>
+            <div class="coach-card__art">
+              <img class="coach-img" src="assets/coche-clasico-2.jpg" alt="Pasajera disfrutando el paisaje desde la ventana del tren" loading="lazy" width="862" height="642" />
+            </div>
+            <div class="coach-card__body">
+              <span class="chip">Clásico</span>
+              <h3>Servicio a bordo</h3>
+              <p>Tripulación y personal de atención que te acompañan para que solo te ocupes de disfrutar el paisaje.</p>
+              <ul class="ticks"><li>Locomotora, maquinista y tripulación</li><li>Personal de atención en cada coche</li><li>Seguridad en todo el trayecto</li></ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Panel: Coches turísticos -->
+        <div class="panel" id="panel-turisticos">
+          <article data-stroke class="coach-card tilt" style="--stripe:#f4c400">
+            <svg class="qcard__stroke" aria-hidden="true"><path pathLength="1" /></svg>
+            <div class="coach-card__art">
+              <img class="coach-img" src="assets/coche-turistico-1.jpg" alt="Interior del coche turístico con asientos y ventanales" loading="lazy" width="862" height="642" />
+            </div>
+            <div class="coach-card__body">
+              <span class="chip chip--gold">Turístico</span>
+              <h3>Coche Turístico</h3>
+              <p>Diseñado para contemplar: ventanales de mayor tamaño y espacios pensados para fotografiar cada túnel y cada puente.</p>
+              <ul class="ticks"><li>Ventanales panorámicos</li><li>Mayor confort para travesías largas</li><li>Ideal para turistas y grupos</li></ul>
+            </div>
+          </article>
+
+          <article data-stroke class="coach-card coach-card--alt tilt" style="--stripe:#d4453b">
+            <svg class="qcard__stroke" aria-hidden="true"><path pathLength="1" /></svg>
+            <div class="coach-card__art">
+              <img class="coach-img" src="assets/coche-turistico-2.jpg" alt="Coche bar con barra y taburetes" loading="lazy" width="862" height="642" />
+            </div>
+            <div class="coach-card__body">
+              <span class="chip chip--gold">Turístico</span>
+              <h3>Experiencias y grupos</h3>
+              <p>Servicios corporativos y viajes a medida para empresas, delegaciones y celebraciones sobre rieles.</p>
+              <ul class="ticks"><li>Cotización personalizada</li><li>Pago con tarjetas</li><li>Atención por WhatsApp</li></ul>
+            </div>
+          </article>
+        </div>
+
+        <p class="coaches__note reveal">* Fotografías de la flota de FCCA. En la versión final se reemplazan por imágenes en alta resolución.</p>
+      </div>
+    </section>
+
+    <!-- ==================================================== -->
+    <!-- 6. LLAMADO A LA ACCIÓN                                -->
+    <!-- ==================================================== -->
+    <section class="cta" id="contacto">
+      <div class="cta__bg"><img src="assets/locomotora-fcca.jpg" alt="" /></div>
+      <div class="container cta__inner">
+        <h2 class="title title--light reveal">¿Listo para subir<br />a 4,781 metros?</h2>
+        <p class="reveal">Escríbenos y te ayudamos a planear tu viaje o el de tu empresa.</p>
+        <div class="cta__buttons reveal">
+          <a class="btn btn--gold" href="https://wa.me/51989016789" target="_blank" rel="noopener">WhatsApp +51 989 016 789</a>
+          <a class="btn btn--ghost" href="mailto:informes@fcca.com.pe">informes@fcca.com.pe</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================== -->
+  <!-- 7. FOOTER                                               -->
+  <!-- ====================================================== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img class="footer__logo" src="assets/logo-fcca-white.png" alt="FCCA Ferrocarril Central Andino S.A." />
+        <p>Av. Circunvalación Golf Los Incas 170, Edificio MORE, Oficina 302, Santiago de Surco – Lima</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p>(01) 390-5858 anexo 222<br />informes@fcca.com.pe</p>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <p><a href="#">Facebook</a> · <a href="#">LinkedIn</a> · <a href="#">Instagram @fcca.pe</a></p>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 Ferrocarril Central Andino S.A. — Propuesta de rediseño (demo).</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=10"></script>
+</body>
+</html>
