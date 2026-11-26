@@ -25,10 +25,9 @@
   /* Documentos que ya vienen con el proyecto (de EJEMPLO para la demo; los reales se cargan desde el gestor). */
   const SEMILLAS = {
     '01': [
-      { id: 'oficial', nombre: 'Expediente técnico Proyecto Tren Lima – Chosica', tipo: 'Expediente técnico', fecha: '2026-10-15',
-        ext: 'pdf', size: 47280, origen: 'oficial', url: 'assets/proyectos/p01-expediente.pdf' },
-      { id: 'informe', nombre: 'Informe de avance del proyecto 01', tipo: 'Informe', fecha: '2026-10-15',
-        ext: 'pdf', size: 46215, origen: 'oficial', url: 'assets/proyectos/p01-informe.pdf' },
+      { id: 'oficial', nombre: 'Proyecto Tren Lima – Chosica · documento del proyecto', tipo: 'Documento del proyecto', fecha: '2026-10-15',
+        ext: 'pdf', size: 590914, origen: 'oficial', url: 'assets/proyectos/p01-expediente.pdf' },
+      { id: 'ficha', nombre: 'Ficha del proyecto 01', tipo: 'Ficha', ext: 'pdf', size: 73738, origen: 'oficial', url: 'assets/proyectos/proyecto-01-ficha.pdf' },
     ],
   };
 

@@ -417,7 +417,6 @@ html.visor-open { overflow: hidden; }
 .doc__ico { border-radius: 10px; }
 .upload__tipo select { border-radius: 999px; padding: 0 16px; }
 .upload__zone { border-radius: 16px; }
-.visor__panel { border-radius: 18px; }
 .pindex ol a { color: #6a5d58; }
 /* Lista de "A quién aplica": círculo rojo con check (reemplaza el check dorado del inicio) */
 .part .ticks li { color: #4f423d; font-size: .95rem; padding-left: 30px; }
