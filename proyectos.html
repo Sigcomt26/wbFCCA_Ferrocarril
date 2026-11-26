@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proyectos · Ferrocarril Central Andino</title>
+  <meta name="description" content="Proyectos publicados por Ferrocarril Central Andino S.A. (FCCA): listado, estado y prioridad." />
+  <link rel="icon" href="assets/isotipo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/proyectos.css?v=1" />
+</head>
+<!-- data-acceso="requerido": si entran directo por la URL sin clave, acceso.js pide usuario y clave -->
+<body data-acceso="requerido">
+
+  <!-- ====================================================== -->
+  <!-- NAVEGACIÓN (misma que el inicio)                        -->
+  <!-- ====================================================== -->
+  <header class="nav" id="nav">
+    <!-- Barra superior: redes sociales (enlaces de ejemplo, reemplazar por los oficiales) -->
+    <div class="topbar">
+      <p class="topbar__msg"><span class="topbar__dot"></span>Próximamente · Nueva ruta urbana Lima ⇄ Chosica</p>
+      <div class="topbar__social">
+        <span class="topbar__label">Síguenos</span>
+        <ul class="social">
+          <li><a class="social__a social__a--fb" href="#" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
+          <li><a class="social__a social__a--ig" href="#" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a></li>
+          <li><a class="social__a social__a--yt" href="#" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a></li>
+          <li><a class="social__a social__a--in" href="#" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <a class="nav__brand" href="index.html#inicio" aria-label="FCCA - Inicio">
+      <img src="assets/isotipo.png" alt="" />
+      <span><strong>FCCA</strong><small>Ferrocarril Central Andino</small></span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Principal">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#proyecto">Proyecto Chosica</a>
+      <a href="index.html#nosotros">Nosotros</a>
+      <a href="index.html#coches">Nuestros coches</a>
+
+      <!-- Proyectos (igual que "Publicaciones" en Ferrovías): requiere usuario y clave.
+           js/acceso.js agrega el candado y abre el modal. En la demo solo "Proyectos" tiene página. -->
+      <div class="dropdown">
+        <button class="dropdown__btn is-active" aria-haspopup="true">Proyectos
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></button>
+        <div class="dropdown__panel">
+          <a href="proyectos.html" aria-current="page">Proyectos</a><a href="#">Contratos</a><a href="#">Reglamentos aprobados</a>
+          <a href="#">Tarifarios</a><a href="#">Modificaciones</a><a href="#">Convocatorias</a>
+        </div>
+      </div>
+
+      <a href="index.html#contacto">Contacto</a>
+      <a href="index.html#contacto" class="btn btn--gold btn--sm nav__cta">Reservar viaje</a>
+    </nav>
+
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- Cabecera de página -->
+    <section class="phead">
+      <div class="container">
+        <nav class="crumbs reveal" aria-label="Ruta"><a href="index.html">Inicio</a><i>/</i><a href="proyectos.html">Proyectos</a><i>/</i><b>Listado</b></nav>
+        <h1 class="phead__title" data-split="drop">Proyectos</h1>
+        <p class="phead__lead reveal" style="--d:.3s">Proyectos de infraestructura y servicio del Ferrocarril Central en proceso de publicación. Consulta el detalle de cada proyecto y descarga el documento oficial.</p>
+      </div>
+    </section>
+
+    <!-- Listado de proyectos -->
+    <section class="plist" id="listado">
+      <div class="container">
+        <div class="ptoolbar reveal">
+          <p class="ptoolbar__count"><b id="pCount">13</b>proyectos publicados</p>
+          <div class="ptoolbar__right">
+            <!-- Solo ver: el resumen se abre en el navegador, sin descarga -->
+            <a class="btn btn--outline btn--sm" href="assets/proyectos/resumen-proyectos.pdf#toolbar=0&amp;navpanes=0" target="_blank" rel="noopener">Ver resumen en PDF <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z"/></svg></a>
+          <label class="psort"><span>Ordenar por</span>
+            <div class="psort__sel">
+              <select id="pSort" aria-label="Ordenar proyectos">
+                <option value="original">N.º de proyecto</option>
+                <option value="fecha-desc">Fecha · más recientes</option>
+                <option value="fecha-asc">Fecha · más antiguos</option>
+                <option value="prioridad">Prioridad · alta primero</option>
+                <option value="estado">Estado</option>
+                <option value="titulo">Título (A–Z)</option>
+              </select>
+              <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </label>
+          </div>
+        </div>
+        <div class="pgrid" id="pGrid"></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="container contact__inner">
+        <div>
+          <h2 class="title reveal">¿Tienes una consulta sobre un proyecto?</h2>
+          <p class="reveal">Escríbenos y te orientamos sobre los documentos publicados.</p>
+        </div>
+        <div class="contact__btns reveal">
+          <a href="index.html#contacto" class="btn btn--primary">Contáctenos <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="mailto:informes@fcca.com.pe" class="btn btn--outline">informes@fcca.com.pe</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <!-- ====================================================== -->
+  <!-- FOOTER                                                  -->
+  <!-- ====================================================== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img class="footer__logo" src="assets/logo-fcca-white.png" alt="FCCA Ferrocarril Central Andino S.A." />
+        <p>Av. Circunvalación Golf Los Incas 170, Edificio MORE, Oficina 302, Santiago de Surco – Lima</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p>(01) 390-5858 anexo 222<br />informes@fcca.com.pe</p>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <p><a href="#">Facebook</a> · <a href="#">LinkedIn</a> · <a href="#">Instagram @fcca.pe</a></p>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 Ferrocarril Central Andino S.A. — Propuesta de rediseño (demo).</span>
+    </div>
+  </footer>
+
+  <script src="js/subpagina.js?v=1"></script>
+  <script src="js/acceso.js?v=1"></script>
+  <script src="js/proyectos.js?v=1"></script>
+</body>
+</html>

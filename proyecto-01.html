@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proyecto 01 · Tren Lima – Chosica · FCCA</title>
+  <meta name="description" content="Proyecto 01 de Ferrocarril Central Andino S.A.: Tren Lima – Chosica. Resumen, alcance, proceso y documentos." />
+  <link rel="icon" href="assets/isotipo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/proyectos.css?v=1" />
+</head>
+<!-- data-acceso="requerido": si entran directo por la URL sin clave, acceso.js pide usuario y clave -->
+<body data-acceso="requerido">
+
+  <!-- ====================================================== -->
+  <!-- NAVEGACIÓN (misma que el inicio)                        -->
+  <!-- ====================================================== -->
+  <header class="nav" id="nav">
+    <!-- Barra superior: redes sociales (enlaces de ejemplo, reemplazar por los oficiales) -->
+    <div class="topbar">
+      <p class="topbar__msg"><span class="topbar__dot"></span>Próximamente · Nueva ruta urbana Lima ⇄ Chosica</p>
+      <div class="topbar__social">
+        <span class="topbar__label">Síguenos</span>
+        <ul class="social">
+          <li><a class="social__a social__a--fb" href="#" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
+          <li><a class="social__a social__a--ig" href="#" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a></li>
+          <li><a class="social__a social__a--yt" href="#" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a></li>
+          <li><a class="social__a social__a--in" href="#" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <a class="nav__brand" href="index.html#inicio" aria-label="FCCA - Inicio">
+      <img src="assets/isotipo.png" alt="" />
+      <span><strong>FCCA</strong><small>Ferrocarril Central Andino</small></span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Principal">
+      <a href="index.html#inicio">Inicio</a>
+      <a href="index.html#proyecto">Proyecto Chosica</a>
+      <a href="index.html#nosotros">Nosotros</a>
+      <a href="index.html#coches">Nuestros coches</a>
+
+      <!-- Proyectos (igual que "Publicaciones" en Ferrovías): requiere usuario y clave.
+           js/acceso.js agrega el candado y abre el modal. En la demo solo "Proyectos" tiene página. -->
+      <div class="dropdown">
+        <button class="dropdown__btn is-active" aria-haspopup="true">Proyectos
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></button>
+        <div class="dropdown__panel">
+          <a href="proyectos.html" aria-current="page">Proyectos</a><a href="#">Contratos</a><a href="#">Reglamentos aprobados</a>
+          <a href="#">Tarifarios</a><a href="#">Modificaciones</a><a href="#">Convocatorias</a>
+        </div>
+      </div>
+
+      <a href="index.html#contacto">Contacto</a>
+      <a href="index.html#contacto" class="btn btn--gold btn--sm nav__cta">Reservar viaje</a>
+    </nav>
+
+    <button class="nav__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Banner con 3 slides -->
+    <section class="pbanner" id="pbanner" aria-roledescription="carrusel" aria-label="Imágenes del proyecto">
+      <div class="pslide" data-cap="Tren de FCCA a su paso por Lima"><img src="assets/hero-poster.jpg" alt="Tren de FCCA a su paso por Lima" /></div>
+      <div class="pslide" data-cap="Locomotora de FCCA en la ruta"><img src="assets/locomotora-fcca.jpg" alt="Locomotora de FCCA en la ruta" /></div>
+      <div class="pslide" data-cap="Tren bordeando la quebrada del Rímac"><img src="assets/rutas1-bg.jpg" alt="Tren bordeando la quebrada del Rímac" /></div>
+      <div class="pbanner__shade"></div>
+
+      <div class="container pbanner__inner">
+        <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><i>/</i><a href="proyectos.html">Proyectos</a><i>/</i><b>Proyecto 01</b></nav>
+        <h1 class="pbanner__title">Proyecto Tren <em>Lima – Chosica</em></h1>
+        <div class="pchips">
+          <span class="pchip" style="--st:#e0a100">En consulta</span>
+          <span class="pchip pchip--plain">15 oct 2026</span>
+          <span class="pchip pchip--plain">Prioridad alta</span>
+          <span class="pchip pchip--plain">Proyecto 01 / 13</span>
+        </div>
+      </div>
+
+      <div class="pctrl">
+        <p class="pcap" id="pCap" aria-live="polite"></p>
+        <div class="pcount"><b id="pCur">01</b> / <span id="pTot">03</span></div>
+        <div class="parrows">
+          <button id="pPrev" aria-label="Slide anterior"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button id="pNext" aria-label="Slide siguiente"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="pdots" role="tablist" aria-label="Seleccionar slide"><button aria-label="Slide 1"><i></i></button><button aria-label="Slide 2"><i></i></button><button aria-label="Slide 3"><i></i></button></div>
+    </section>
+
+    <!-- Contenido -->
+    <section class="pbody">
+      <div class="container pbody__grid">
+        <aside class="pindex" aria-label="Contenido de la página">
+          <p>En esta página</p>
+          <ol>
+            <li><a href="#resumen">Resumen</a></li>
+            <li><a href="#alcance">Alcance</a></li>
+            <li><a href="#regula">Qué incluye</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#galeria-p">Imágenes</a></li>
+            <li><a href="#documento">Documentos</a></li>
+          </ol>
+          <a class="btn btn--primary btn--sm" data-permiso="descargar" href="assets/proyectos/p01-expediente.pdf" target="_blank" rel="noopener">Descargar PDF <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </aside>
+
+        <div class="parts">
+          <section class="part" id="resumen">
+            <p class="eyebrow reveal"><span class="dot"></span> Resumen</p>
+            <h2 class="reveal">Un tren de pasajeros para <em>Lima Este</em></h2>
+            <p class="reveal">Propuesta de servicio ferroviario de pasajeros entre Lima y Chosica sobre el corredor del Ferrocarril Central, de aproximadamente 40 km y 13 estaciones, como alternativa al tránsito de la Carretera Central.</p>
+            <p class="reveal">Se publica como proyecto para que los usuarios e interesados conozcan su contenido antes de su aprobación.</p>
+            <dl class="spec reveal">
+              <div><dt>Entidad</dt><dd>Ferrocarril Central Andino S.A. (FCCA)</dd></div>
+              <div><dt>Supervisión</dt><dd>OSITRAN</dd></div>
+              <div><dt>Tipo</dt><dd>Proyecto de infraestructura</dd></div>
+              <div><dt>Estado</dt><dd>En consulta</dd></div>
+              <div><dt>Publicación</dt><dd>15 de octubre de 2026</dd></div>
+              <div><dt>Formato</dt><dd>PDF · documento oficial</dd></div>
+            </dl>
+          </section>
+
+          <section class="part" id="alcance">
+            <div class="split">
+              <figure class="fig reveal"><img src="assets/locomotora-fcca.jpg" alt="Locomotora de FCCA en el corredor Lima – Chosica" loading="lazy" /><figcaption>Corredor Lima – Chosica</figcaption></figure>
+              <div class="split__txt">
+                <p class="eyebrow reveal"><span class="dot"></span> Alcance</p>
+                <h2 class="reveal">A quién <em>aplica</em></h2>
+                <p class="reveal">El proyecto abarca el tramo urbano del Ferrocarril Central entre Lima y Chosica, sus estaciones y su conexión con el transporte de la ciudad.</p>
+                <ul class="ticks reveal">
+                  <li>Pasajeros de Lima Este y Chosica</li>
+                  <li>Estaciones y paraderos del tramo</li>
+                  <li>Integración con el transporte urbano</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="part" id="regula">
+            <p class="eyebrow reveal"><span class="dot"></span> Qué incluye</p>
+            <h2 class="reveal">Cuatro ejes del <em>proyecto</em></h2>
+            <div class="rules">
+              <article class="rule reveal"><b>01</b><h3>Trazo y estaciones</h3><p>Ubicación de las 13 estaciones y sus accesos.</p></article>
+              <article class="rule reveal" style="--d:.08s"><b>02</b><h3>Material rodante</h3><p>Trenes de pasajeros para servicio urbano.</p></article>
+              <article class="rule reveal" style="--d:.16s"><b>03</b><h3>Operación</h3><p>Frecuencias, horarios y tarifas del servicio.</p></article>
+              <article class="rule reveal" style="--d:.24s"><b>04</b><h3>Seguridad</h3><p>Cruces, señalización y protocolos en la vía.</p></article>
+            </div>
+          </section>
+
+          <section class="part" id="proceso">
+            <p class="eyebrow reveal"><span class="dot"></span> Proceso</p>
+            <h2 class="reveal">Del estudio a la <em>operación</em></h2>
+            <ol class="steps reveal">
+              <li><h3>Estudios</h3><p>Se evalúan la demanda, el trazo y la ingeniería.</p></li>
+              <li><h3>Aprobación</h3><p>El proyecto se revisa con OSITRAN y el Estado.</p></li>
+              <li><h3>Obras</h3><p>Se construyen las estaciones y se adecúa la vía.</p></li>
+              <li><h3>Operación</h3><p>Se inicia el servicio de pasajeros.</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="galeria-p">
+            <p class="eyebrow reveal"><span class="dot"></span> Imágenes</p>
+            <h2 class="reveal">La ruta que <em>conecta</em> Lima Este</h2>
+            <div class="pair">
+              <figure class="fig reveal"><img src="assets/hero-poster.jpg" alt="Tren de FCCA a su paso por Lima" loading="lazy" /><figcaption>Paso por Lima</figcaption></figure>
+              <figure class="fig reveal" style="--d:.1s"><img src="assets/coche-turistico-1.jpg" alt="Coche de pasajeros de FCCA" loading="lazy" /><figcaption>Coche de pasajeros</figcaption></figure>
+            </div>
+          </section>
+
+          <section class="part" id="documento" data-proyecto="01">
+            <p class="eyebrow reveal"><span class="dot"></span> Documentos</p>
+            <h2 class="reveal">Todos los <em>documentos</em> del proyecto</h2>
+            <p class="reveal" id="docsLead">Consulta cada documento en el visor.</p>
+
+            <div class="docs reveal">
+              <div class="docs__head"><b id="docsCount">2 documentos</b><span>Proyecto 01 · Tren Lima – Chosica</span></div>
+              <ul class="docs__list" id="docsList" aria-live="polite">
+              </ul>
+            </div>
+
+            <!-- Zona de subida: solo para usuarios con permiso Cargar -->
+            <div class="upload reveal" data-permiso="cargar">
+              <div class="upload__head">
+                <b>Subir documentos</b>
+                <label class="upload__tipo"><span>Tipo</span>
+                  <select id="upTipo" aria-label="Tipo de documento a subir">
+                    <option>Anexo</option><option>Comentario</option><option>Informe</option><option>Otro</option>
+                  </select>
+                </label>
+              </div>
+              <input type="file" id="upFile" multiple hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" />
+              <button type="button" class="upload__zone" id="upZone">
+                <strong>Arrastra tus archivos aquí o haz clic para elegirlos</strong>
+                <span>PDF, Word, Excel, JPG o PNG · máx. 10 MB por archivo</span>
+              </button>
+              <p class="upload__msg" id="upMsg" role="status" hidden></p>
+              <p class="upload__note">Demostración: los documentos que subas se guardan solo en este navegador.</p>
+            </div>
+          </section>
+
+          <div class="pback reveal">
+            <a href="proyectos.html" class="btn btn--primary btn--back">Regresar a Proyectos <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <p>* Texto e imágenes referenciales de la propuesta; el contenido final se valida con el cliente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="container contact__inner">
+        <div>
+          <h2 class="title reveal">¿Tienes una consulta sobre un proyecto?</h2>
+          <p class="reveal">Escríbenos y te orientamos sobre los documentos publicados.</p>
+        </div>
+        <div class="contact__btns reveal">
+          <a href="index.html#contacto" class="btn btn--primary">Contáctenos <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="mailto:informes@fcca.com.pe" class="btn btn--outline">informes@fcca.com.pe</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================== -->
+  <!-- FOOTER                                                  -->
+  <!-- ====================================================== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img class="footer__logo" src="assets/logo-fcca-white.png" alt="FCCA Ferrocarril Central Andino S.A." />
+        <p>Av. Circunvalación Golf Los Incas 170, Edificio MORE, Oficina 302, Santiago de Surco – Lima</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <p>(01) 390-5858 anexo 222<br />informes@fcca.com.pe</p>
+      </div>
+      <div>
+        <h4>Síguenos</h4>
+        <p><a href="#">Facebook</a> · <a href="#">LinkedIn</a> · <a href="#">Instagram @fcca.pe</a></p>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 Ferrocarril Central Andino S.A. — Propuesta de rediseño (demo).</span>
+    </div>
+  </footer>
+
+  <script src="js/subpagina.js?v=1"></script>
+  <script src="js/acceso.js?v=1"></script>
+  <script src="js/proyecto.js?v=1"></script>
+  <script src="js/documentos.js?v=1"></script>
+</body>
+</html>

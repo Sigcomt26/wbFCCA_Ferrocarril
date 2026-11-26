@@ -196,7 +196,8 @@
      5. NAVEGACIÓN: fondo al hacer scroll, enlace activo, menú móvil
      --------------------------------------------------------- */
   const nav = $('#nav');
-  const links = $$('.nav__links a:not(.btn)');
+  // Solo los enlaces directos del menú (no los del submenú Proyectos, que apuntan a otras páginas)
+  const links = $$('.nav__links > a:not(.btn)');
   const sections = links.map(a => $(a.getAttribute('href'))).filter(Boolean);
 
   function onScroll() {

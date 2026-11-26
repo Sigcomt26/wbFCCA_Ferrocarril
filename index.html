@@ -13,6 +13,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css?v=10" />
+  <!-- Menú Proyectos, candado y modal de acceso (también lo usan las páginas de Proyectos) -->
+  <link rel="stylesheet" href="css/proyectos.css?v=1" />
 </head>
 <body class="is-loading">
 
@@ -83,6 +85,18 @@
       <a href="#proyecto">Proyecto Chosica</a>
       <a href="#nosotros">Nosotros</a>
       <a href="#coches">Nuestros coches</a>
+
+      <!-- Proyectos (igual que "Publicaciones" en Ferrovías): requiere usuario y clave.
+           js/acceso.js agrega el candado y abre el modal. En la demo solo "Proyectos" tiene página. -->
+      <div class="dropdown">
+        <button class="dropdown__btn" aria-haspopup="true">Proyectos
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></button>
+        <div class="dropdown__panel">
+          <a href="proyectos.html">Proyectos</a><a href="#">Contratos</a><a href="#">Reglamentos aprobados</a>
+          <a href="#">Tarifarios</a><a href="#">Modificaciones</a><a href="#">Convocatorias</a>
+        </div>
+      </div>
+
       <a href="#contacto">Contacto</a>
       <a href="#contacto" class="btn btn--gold btn--sm nav__cta">Reservar viaje</a>
     </nav>
@@ -441,6 +455,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=10"></script>
+  <script src="js/main.js?v=11"></script>
+  <script src="js/acceso.js?v=1"></script>
 </body>
 </html>
