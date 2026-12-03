@@ -1,0 +1,170 @@
+/* =========================================================
+   entidades.js → botón flotante ENTIDADES (FC-15 / FC-15b) · GLOBAL (V1.1)
+   - Botón (pestaña) fijo a la derecha, ARRIBA, justo debajo del menú; baja con el
+     scroll siguiendo al menú (que se achica al bajar)
+   - Panel de UNA sola fila que se despliega de derecha a izquierda:
+     tarjetas de 140 px (logo arriba, nombre abajo) con 12 px de separación
+   - Cuántas caben: (ancho ventana − ancho botón − márgenes) ÷ (140 + 12).
+     El último espacio es SIEMPRE el botón “+” (“+ N más” si hay ocultas, “+ Ver todas” si caben todas): abre la
+     ventana con TODAS (filas de 4 · 2 en tablet · 1 en móvil)
+   - Clic en una entidad → su web en una pestaña nueva
+   - En móvil la fila se desplaza horizontalmente (se muestran todas)
+   Datos: Gestor Web › Entidades (A-18 / A-19), en el orden del gestor;
+   la primera es Ferrovías. Las ocultas (ojo) no llegan a la web.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* Entidades de EJEMPLO (en producción: Gestor A-18). logo: archivo subido
+     en el gestor; aquí se usa un monograma con la sigla mientras no hay logo. */
+  const ENTIDADES = [
+    { nombre: 'Ferrovías Central Andina', sigla: 'FVCA', color: '#7e1e18', url: 'https://www.ferroviasperu.com.pe' },
+    { nombre: 'OSITRAN', sigla: 'OSI', color: '#1d5d9b', url: 'https://www.gob.pe/ositran' },
+    { nombre: 'Ministerio de Transportes y Comunicaciones', sigla: 'MTC', color: '#b0121b', url: 'https://www.gob.pe/mtc' },
+    { nombre: 'PromPerú', sigla: 'PPE', color: '#c8102e', url: 'https://www.gob.pe/promperu' },
+    { nombre: 'Ministerio de Comercio Exterior y Turismo', sigla: 'MIN', color: '#a31621', url: 'https://www.gob.pe/mincetur' },
+    { nombre: 'Gobierno Regional de Junín', sigla: 'GRJ', color: '#2e7d32', url: 'https://www.regionjunin.gob.pe' },
+    { nombre: 'Municipalidad Provincial de Huancayo', sigla: 'MPH', color: '#5b3a8c', url: 'https://www.munihuancayo.gob.pe' },
+    { nombre: 'Cámara de Comercio de Lima', sigla: 'CCL', color: '#00539b', url: 'https://www.camaralima.org.pe' },
+    { nombre: 'Sociedad Nacional de Minería, Petróleo y Energía', sigla: 'SNM', color: '#8a5a00', url: 'https://www.snmpe.org.pe' }
+  ];
+
+  const CARD = 140, GAP = 12;          // medidas de la especificación (px)
+  const $ = (s, c) => (c || document).querySelector(s);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+  const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  const logo = (e) => '<span class="ent-logo" style="--ec:' + e.color + '">' + esc(e.sigla) + '</span>';
+  const card = (e, i) => '<a class="ent-card" href="' + e.url + '" target="_blank" rel="noopener" style="--d:' + (i * 0.04) + 's">' +
+    logo(e) + '<span class="ent-card__name">' + esc(e.nombre) + '</span></a>';
+
+  /* ---------- Botón flotante ---------- */
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'ent-fab';
+  btn.id = 'entFab';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-controls', 'entPanel');
+  btn.innerHTML = ICON + '<span data-i18n="ent.btn">Entidades</span>';
+
+  /* ---------- Panel de una fila (FC-15) ---------- */
+  const panel = document.createElement('div');
+  panel.className = 'ent-panel';
+  panel.id = 'entPanel';
+  panel.hidden = true;
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', 'Entidades');
+  panel.innerHTML =
+    '<div class="ent-panel__head"><b data-i18n="ent.btn">Entidades</b>' +
+      '<button type="button" class="ent-x" data-ent-close aria-label="Cerrar">' + X + '</button></div>' +
+    '<div class="ent-row" id="entRow"></div>';
+
+  /* ---------- Ventana con todas las entidades (FC-15b) ---------- */
+  const modal = document.createElement('div');
+  modal.className = 'ent-modal';
+  modal.hidden = true;
+  modal.innerHTML =
+    '<div class="ent-modal__shade" data-ent-all-close></div>' +
+    '<div class="ent-modal__box" role="dialog" aria-modal="true" aria-labelledby="entAllTitle">' +
+      '<header><div><h2 id="entAllTitle"><span data-i18n="ent.btn">Entidades</span> <em>(' + ENTIDADES.length + ')</em></h2>' +
+      '<p data-i18n="ent.lead">Elige una entidad para visitar su web.</p></div>' +
+      '<button type="button" class="ent-x" data-ent-all-close aria-label="Cerrar">' + X + '</button></header>' +
+      '<div class="ent-grid">' + ENTIDADES.map((e, i) => '<a class="ent-tile" href="' + e.url + '" target="_blank" rel="noopener" style="--d:' + (i * 0.035) + 's">' +
+        logo(e) + '<b>' + esc(e.nombre) + '</b><span><span data-i18n="ent.visit">Visitar web</span> ↗</span></a>').join('') + '</div>' +
+    '</div>';
+
+  document.body.append(panel, btn, modal);
+  const row = $('#entRow', panel);
+  const mobile = () => window.matchMedia('(max-width: 640px)').matches;
+
+  /* ---------- Posición: siempre 18 px debajo del menú (que se achica al hacer scroll) ---------- */
+  const header = document.getElementById('siteHeader');
+  function place() {
+    const top = Math.max(12, (header ? header.getBoundingClientRect().bottom : 100) + 18);
+    btn.style.top = top + 'px';
+    if (mobile()) panel.style.top = (top + btn.offsetHeight + 10) + 'px';                         // móvil: debajo de la pestaña
+    else { panel.style.top = top + 'px'; panel.style.right = (btn.offsetWidth + 12) + 'px'; }   // escritorio: a su izquierda
+  }
+  let raf = 0;
+  const onMove = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(); }); };
+  window.addEventListener('scroll', onMove, { passive: true });
+  if (header) header.addEventListener('transitionend', place);   // el menú terminó de achicarse
+  place();
+
+  /** Botón "+" (siempre es el último espacio de la fila): abre la ventana con TODAS las entidades.
+      Muestra "+ N más" si hay entidades sin mostrar; si caben todas, muestra "+ Ver todas". */
+  const moreBtn = (more, i) => '<button type="button" class="ent-card ent-card--more" data-ent-all aria-label="Ver todas las entidades" style="--d:' + (i * 0.04) + 's">' +
+    (more ? '<b>+ ' + more + '</b><span data-i18n="ent.more">más</span>' : '<b>+</b><span data-i18n="ent.all">Ver todas</span>') + '</button>';
+
+  /** Pinta la fila: entidades que caben + botón "+" en el último espacio */
+  function fill() {
+    if (mobile()) {   // móvil: todas, con desplazamiento horizontal, y el "+" al final
+      row.innerHTML = ENTIDADES.map(card).join('') + moreBtn(0, ENTIDADES.length);
+      return;
+    }
+    // (ancho de la ventana − ancho del botón − márgenes) ÷ (140 + 12)
+    // márgenes = 12 px entre pestaña y panel + 24 px al borde izquierdo + padding interno del panel (16 + 16)
+    const margins = 12 + 24 + 32;
+    const slots = Math.max(2, Math.floor((window.innerWidth - btn.offsetWidth - margins) / (CARD + GAP)));   // 1366 px → 7 espacios
+    // El último espacio queda siempre para el "+": se muestran como máximo (espacios − 1) entidades
+    const shown = ENTIDADES.slice(0, slots - 1);
+    const more = ENTIDADES.length - shown.length;   // 0 si caben todas
+    row.innerHTML = shown.map(card).join('') + moreBtn(more, shown.length);
+  }
+
+  let lastFocus = null;
+  function openPanel() {
+    lastFocus = document.activeElement;
+    place();
+    fill();
+    panel.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.classList.add('is-open');
+    requestAnimationFrame(() => panel.classList.add('is-open'));
+    // Textos de la fila recién creada en el idioma activo
+    if (window.FCCA_I18N && document.documentElement.lang === 'en') window.FCCA_I18N.apply('en');
+  }
+  function closePanel() {
+    panel.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.classList.remove('is-open');
+    setTimeout(() => { panel.hidden = true; }, 350);
+  }
+  function openAll() {
+    closePanel();
+    modal.hidden = false;
+    document.body.classList.add('is-locked');
+    requestAnimationFrame(() => modal.classList.add('is-open'));
+    $('.ent-x', modal).focus();
+  }
+  function closeAll() {
+    modal.classList.remove('is-open');
+    document.body.classList.remove('is-locked');
+    setTimeout(() => { modal.hidden = true; }, 300);
+    btn.focus();
+  }
+
+  btn.addEventListener('click', () => (panel.hidden ? openPanel() : closePanel()));
+  panel.addEventListener('click', (e) => {
+    if (e.target.closest('[data-ent-close]')) { closePanel(); btn.focus(); }
+    if (e.target.closest('[data-ent-all]')) openAll();
+  });
+  modal.addEventListener('click', (e) => { if (e.target.closest('[data-ent-all-close]')) closeAll(); });
+  // Botón "Entidades" del menú móvil: cierra el menú y abre el panel
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-ent-open]')) return;
+    const drawer = document.getElementById('drawer');
+    if (drawer && drawer.classList.contains('is-open')) $('[data-close-drawer]', drawer).click();
+    setTimeout(openPanel, 250);
+  });
+  // Clic fuera del panel o Esc → cerrar
+  document.addEventListener('click', (e) => {
+    if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target) && !e.target.closest('[data-ent-open]')) closePanel();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!modal.hidden) closeAll(); else if (!panel.hidden) { closePanel(); btn.focus(); }
+  });
+  // Al cambiar el ancho de la ventana se recalcula cuántas caben
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { place(); if (!panel.hidden) fill(); }, 150); });
+})();

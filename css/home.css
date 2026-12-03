@@ -1,0 +1,554 @@
+/* =========================================================
+   home.css → estilos exclusivos de Inicio (FC-01)
+   Bloques: I-01 Banner · I-02 Info central · I-03 Servicios
+   I-04/I-05 Ruta y estaciones · I-06 Cards grandes
+   I-07 Noticias · I-08 Aliados
+   ========================================================= */
+
+/* =========================================================
+   I-01 · BANNER PRINCIPAL (slider)
+   ========================================================= */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  background: var(--c-night);
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  visibility: hidden;
+}
+/* El cambio de slide ocurre bajo la cortina de colores (.hero__wipe) */
+.hero__slide.is-active { visibility: visible; z-index: 2; }
+
+/* ---- Cortina de transición: 3 franjas inclinadas con los colores del logo ----
+   Entran por la izquierda, cubren el banner, se cambia el slide y salen por la derecha */
+.hero__wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero__wipe i {
+  display: block;
+  width: 130%;
+  margin-left: -15%;
+  transform: translateX(-110%) skewX(-14deg);
+}
+.hero__wipe i:nth-child(1) { background: var(--c-red); }
+.hero__wipe i:nth-child(2) { background: var(--c-gold); }
+.hero__wipe i:nth-child(3) { background: var(--c-red-dark); }
+.hero.is-wiping .hero__wipe i { animation: heroWipe 1.1s var(--ease-in-out) forwards; }
+.hero.is-wiping .hero__wipe i:nth-child(2) { animation-delay: .05s; }
+.hero.is-wiping .hero__wipe i:nth-child(3) { animation-delay: .1s; }
+@keyframes heroWipe {
+  0%       { transform: translateX(-110%) skewX(-14deg); }
+  40%, 60% { transform: translateX(0) skewX(-14deg); }
+  100%     { transform: translateX(110%) skewX(-14deg); }
+}
+
+.hero__media { position: absolute; inset: 0; }
+.hero__media video,
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Zoom lento “Ken Burns” mientras el slide está activo */
+  transform: scale(1.15);
+  transition: transform 8s cubic-bezier(.2, .6, .3, 1);
+}
+.hero__slide.is-active .hero__media video,
+.hero__slide.is-active .hero__media img { transform: scale(1); }
+
+/* Degradado para asegurar contraste del texto */
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(26, 15, 14, .85) 0%, rgba(26, 15, 14, .45) 45%, rgba(26, 15, 14, .1) 75%),
+    linear-gradient(0deg, rgba(26, 15, 14, .7) 0%, transparent 35%);
+}
+
+/* padding-bottom reserva el área de los controles para que los botones nunca se monten */
+.hero__content { position: relative; z-index: 1; padding-top: calc(var(--topbar-h) + var(--nav-h) - 10px); padding-bottom: 120px; }
+
+.hero__title {
+  font-family: var(--f-display);
+  font-weight: 800;
+  /* Se ajusta al ancho Y al alto de la pantalla (vh) para no desbordar en laptops */
+  font-size: clamp(2.3rem, min(5.4vw, 9vh), 4.9rem);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  max-width: 16ch;
+}
+.hero__title em { display: block; font-style: normal; color: var(--c-gold); }
+
+.hero__text {
+  max-width: 46ch;
+  margin-top: 22px;
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  color: rgba(255, 255, 255, .82);
+}
+.hero__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+
+/* Entrada escalonada del texto cada vez que se activa un slide */
+.hero__content > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .8s var(--ease), transform .9s var(--ease);
+}
+/* .is-ready lo pone el JS al terminar la pantalla de carga: así la animación se ve */
+.hero.is-ready .hero__slide.is-active .hero__content > * { opacity: 1; transform: none; }
+.hero__slide.is-active .hero__content > *:nth-child(1) { transition-delay: .3s; }
+.hero__slide.is-active .hero__content > *:nth-child(2) { transition-delay: .4s; }
+.hero__slide.is-active .hero__content > *:nth-child(3) { transition-delay: .5s; }
+.hero__slide.is-active .hero__content > *:nth-child(4) { transition-delay: .6s; }
+/* Salida: el texto sube y se desvanece antes de que llegue la cortina */
+.hero.is-ready .hero__slide.is-out .hero__content > * {
+  opacity: 0;
+  transform: translateY(-24px);
+  transition-duration: .35s;
+  transition-delay: 0s;
+}
+
+/* ---- Controles ---- */
+.hero__controls {
+  position: absolute;
+  left: 0; right: 0; bottom: 40px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.hero__count { font-size: .9rem; color: rgba(255, 255, 255, .55); }
+.hero__count b { color: #fff; font-weight: 500; font-size: 1.1rem; }
+
+.hero__bars { flex: 1; display: flex; gap: 10px; max-width: 360px; }
+.hero__bar {
+  position: relative;
+  flex: 1;
+  height: 22px; /* área de clic cómoda; la línea visible es de 3px */
+}
+.hero__bar::before,
+.hero__bar i {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .25);
+}
+/* Relleno dorado = tiempo restante del slide (autoplay) */
+.hero__bar i { background: var(--c-gold); transform: scaleX(0); transform-origin: left; }
+.hero__bar.is-done i { transform: scaleX(1); }
+.hero__bar.is-active i { animation: heroBar var(--dur, 7s) linear forwards; }
+.hero.is-paused .hero__bar.is-active i { animation-play-state: paused; }
+@keyframes heroBar { to { transform: scaleX(1); } }
+
+.hero__arrows { display: flex; gap: 8px; margin-left: auto; margin-right: 72px; /* espacio para el botón flotante de WhatsApp */ }
+.hero__arrows button {
+  width: 50px; height: 50px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .3);
+  transition: background .3s, border-color .3s, color .3s;
+}
+.hero__arrows button:hover { background: #fff; color: var(--c-ink); border-color: #fff; }
+.hero__arrows svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero__pause .i-play { display: none; }
+.hero.is-paused .hero__pause .i-play { display: block; fill: currentColor; }
+.hero.is-paused .hero__pause .i-pause { display: none; }
+
+/* Indicador de scroll (ratón) */
+.hero__scroll {
+  position: absolute;
+  left: 50%; bottom: 120px;
+  z-index: 5;
+  width: 26px; height: 42px;
+  margin-left: -13px;
+  border: 2px solid rgba(255, 255, 255, .5);
+  border-radius: 14px;
+}
+.hero__scroll span {
+  position: absolute;
+  left: 50%; top: 8px;
+  width: 4px; height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--c-gold);
+  animation: scrollDot 1.8s var(--ease) infinite;
+}
+@keyframes scrollDot {
+  0% { transform: translateY(0); opacity: 1; }
+  80%, 100% { transform: translateY(14px); opacity: 0; }
+}
+
+/* =========================================================
+   I-02 · INFORMACIÓN CENTRAL
+   ========================================================= */
+.intro__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(40px, 7vw, 100px);
+  align-items: center;
+}
+.intro__media { position: relative; }
+.intro__frame {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  /* Esquina recortada: guiño a la forma del isotipo */
+  border-top-right-radius: 140px;
+}
+.intro__frame video { width: 100%; height: 100%; object-fit: cover; }
+
+/* Bloque decorativo de rieles detrás del video */
+.intro__media::before {
+  content: '';
+  position: absolute;
+  left: -28px; bottom: -28px;
+  width: 60%; height: 45%;
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(90deg, var(--c-red) 0 3px, transparent 3px 18px);
+  opacity: .18;
+  z-index: -1;
+}
+
+/* Sello con texto circular giratorio */
+.intro__seal {
+  position: absolute;
+  right: -34px; bottom: 48px;
+  width: 132px; height: 132px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--c-white);
+  box-shadow: var(--shadow-md);
+}
+.intro__seal svg { position: absolute; inset: 6px; animation: sealSpin 22s linear infinite; }
+.intro__seal text { font: 700 9.4px var(--f-display); letter-spacing: .21em; fill: var(--c-ink); }
+.intro__seal img { width: 46px; }
+@keyframes sealSpin { to { transform: rotate(360deg); } }
+
+.intro__text .lead { margin-top: 24px; }
+.intro__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 38px 0 40px;
+  padding-top: 30px;
+  border-top: 1px solid var(--c-line);
+}
+.intro__stats dt { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 500; color: var(--c-red); line-height: 1; letter-spacing: -.03em; }
+.intro__stats dd { margin-top: 8px; font-size: .86rem; color: var(--c-ink-2); }
+
+/* =========================================================
+   I-03 · SERVICIOS FCCA
+   ========================================================= */
+.services .section-head .lead { max-width: 42ch; }
+.services__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.svc {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--c-white);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.svc:hover { transform: translateY(-8px); box-shadow: 0 34px 60px -28px var(--card, var(--c-red)); }
+.svc__img { position: relative; aspect-ratio: 16 / 11; overflow: hidden; }
+/* Velo del color de la tarjeta sobre la foto */
+.svc__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--card, var(--c-red)), transparent 70%);
+  opacity: 0;
+  transition: opacity .5s;
+}
+.svc:hover .svc__img::after { opacity: .55; }
+.svc__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.svc:hover .svc__img img { transform: scale(1.07); }
+
+.svc__body { position: relative; flex: 1; display: flex; flex-direction: column; padding: 30px 28px 28px; isolation: isolate; }
+/* Relleno de color que sube desde abajo */
+.svc__body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--card, var(--c-red));
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .55s var(--ease);
+}
+.svc:hover .svc__body::before { transform: scaleY(1); }
+.svc h3, .svc p, .svc .link-arrow { transition: color .4s .05s; }
+.svc:hover h3,
+.svc:hover p,
+.svc:hover .link-arrow { color: var(--card-ink, #fff); }
+/* Número grande que sobresale sobre la imagen */
+.svc__n {
+  position: absolute;
+  top: -26px; right: 24px;
+  width: 52px; height: 52px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--c-red);
+  color: #fff;
+  font-size: .85rem;
+  box-shadow: 0 0 0 6px var(--c-white);
+  transition: background .4s;
+}
+/* El número gira y toma el color inverso de la tarjeta */
+.svc__n { transition: background .4s, color .4s, box-shadow .4s, transform .6s var(--ease); }
+.svc:hover .svc__n { background: var(--card-ink, #fff); color: var(--card, var(--c-red)); box-shadow: 0 0 0 6px var(--card, var(--c-red)); transform: rotate(360deg); }
+.svc h3 { font: 700 1.3rem/1.2 var(--f-display); letter-spacing: -.01em; margin-bottom: 10px; }
+.svc p { color: var(--c-ink-2); font-size: .94rem; margin-bottom: 22px; }
+.svc .link-arrow { margin-top: auto; }
+
+/* =========================================================
+   I-04 / I-05 · RUTA Y ESTACIONES
+   ========================================================= */
+.route { overflow: hidden; }
+/* Textura sutil de cordillera en el fondo */
+.route__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(187, 45, 36, .35), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, rgba(244, 196, 0, .08), transparent 50%);
+}
+.route .container { position: relative; }
+
+.route__top {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 56px;
+}
+.route__top .lead { margin-top: 22px; }
+
+.route__counters { display: grid; grid-template-columns: repeat(3, 1fr); }
+.route__counters li { padding: 0 20px; border-left: 1px solid rgba(255, 255, 255, .14); }
+.route__counters b { display: block; font-size: clamp(2.6rem, 5vw, 4.2rem); font-weight: 500; line-height: 1; color: var(--c-gold); letter-spacing: -.04em; }
+.route__counters span { font-size: .85rem; color: rgba(255, 255, 255, .65); text-transform: uppercase; letter-spacing: .14em; }
+
+/* ---- Perfil de altitud ---- */
+.profile {
+  position: relative;
+  height: clamp(280px, 34vw, 400px);
+  margin-bottom: 40px;
+  padding-bottom: 104px; /* espacio para nombres de estación (2 filas) */
+}
+.profile__svg { width: 100%; height: 100%; overflow: visible; }
+.profile__grid line { stroke: rgba(255, 255, 255, .07); stroke-dasharray: 4 6; }
+.profile__grid text { fill: rgba(255, 255, 255, .35); font: 11px var(--f-mono); }
+.profile__line {
+  fill: none;
+  stroke: var(--c-red-light);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+/* Se dibuja cuando la sección entra en pantalla (JS agrega .is-drawn) */
+/* La línea se revela de izquierda a derecha (como el tren avanzando) */
+.profile__svg { clip-path: inset(0 100% 0 0); transition: clip-path 2.2s var(--ease-in-out) .2s; }
+.profile.is-drawn .profile__svg { clip-path: inset(-10px -10px -10px 0); }
+#profileArea { opacity: 0; transition: opacity 1.2s .9s; }
+/* Etiquetas de altitud del eje Y */
+.ylab { position: absolute; left: 0; transform: translateY(-120%); font-size: .68rem; color: rgba(255, 255, 255, .3); pointer-events: none; }
+/* Pines de la fila inferior: etiqueta más abajo */
+.pin[data-row="1"] .pin__label { color: rgba(255, 255, 255, .6); }
+.profile.is-drawn #profileArea { opacity: 1; }
+
+.profile__pins { position: absolute; inset: 0 0 104px 0; }
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity .5s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+.profile.is-drawn .pin { opacity: 1; }
+.pin button {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--c-night);
+  border: 3px solid #fff;
+  transition: transform .3s var(--ease), background .3s, border-color .3s;
+}
+.pin button:hover,
+.pin.is-active button { transform: scale(1.35); background: var(--c-gold); border-color: var(--c-gold); }
+.pin--peak button { border-color: var(--c-gold); }
+/* Línea vertical desde el punto hasta el nombre de la estación */
+.pin::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 100%;
+  width: 1px;
+  height: var(--drop, 60px);
+  background: linear-gradient(rgba(255, 255, 255, .35), transparent);
+}
+.pin__label {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + var(--drop, 60px) + 6px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-align: center;
+  font: 600 .8rem/1.2 var(--f-display);
+  color: rgba(255, 255, 255, .7);
+  transition: color .3s;
+}
+.pin__label small { display: block; font: 400 .7rem var(--f-mono); color: rgba(255, 255, 255, .4); margin-top: 3px; }
+.pin.is-active .pin__label { color: var(--c-gold); }
+
+/* Contenedor de tarjeta + gráfico */
+.profile-wrap { position: relative; }
+.profile__hint { display: none; }
+
+/* Tarjeta flotante con la estación seleccionada */
+.profile__card {
+  z-index: 2;
+  position: absolute;
+  top: 0; left: 64px; /* deja libre la columna de altitudes del eje Y */
+  min-width: 220px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .12);
+  backdrop-filter: blur(10px);
+}
+.profile__card small { color: rgba(255, 255, 255, .5); font-size: .74rem; }
+.profile__card b { display: block; font: 700 1.1rem/1.3 var(--f-display); margin: 4px 0; }
+.profile__card span { color: var(--c-gold); font-size: .9rem; }
+
+/* Lista fuente: se oculta visualmente cuando el JS dibuja el perfil */
+.stations.is-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---- Datos destacados ---- */
+.route__facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.route__facts li {
+  display: grid;
+  gap: 4px;
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, .1);
+  background: rgba(255, 255, 255, .03);
+}
+.route__facts small { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, .5); }
+.route__facts b { font: 700 1.15rem/1.3 var(--f-display); }
+.route__facts span { color: var(--c-gold); }
+
+/* =========================================================
+   I-06 · CARDS GRANDES
+   ========================================================= */
+.feature__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+.fcard {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+}
+.fcard img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 1.2s var(--ease);
+}
+.fcard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(26, 15, 14, .92) 0%, rgba(26, 15, 14, .3) 55%, transparent 100%);
+  transition: background .5s;
+}
+.fcard:hover img { transform: scale(1.06); }
+.fcard__body { padding: 36px; width: 100%; }
+.fcard__tag {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--c-gold);
+  color: var(--c-ink);
+  font: 600 .72rem/1 var(--f-display);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.fcard h3 { font: 700 clamp(1.4rem, 2.4vw, 2rem)/1.15 var(--f-display); letter-spacing: -.02em; max-width: 18ch; }
+.fcard__go { display: flex; align-items: center; justify-content: space-between; margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .2); font: 600 .9rem var(--f-display); }
+.fcard__go i { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .12); transition: background .4s, transform .5s var(--ease); }
+.fcard__go svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fcard:hover .fcard__go i { background: var(--c-red); transform: rotate(45deg); }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  .intro__grid { grid-template-columns: 1fr; }
+  .intro__media { max-width: 520px; }
+  .route__top { grid-template-columns: 1fr; }
+  .services__grid, .news__grid { grid-template-columns: 1fr 1fr; }
+  .feature__grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1024px) and (min-width: 761px) {
+  /* Tablet: la tercera tarjeta de servicios ocupa todo el ancho en horizontal */
+  .services__grid > .svc:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+  .services__grid > .svc:last-child:nth-child(odd) .svc__img { width: 50%; flex: none; aspect-ratio: auto; }
+  .services__grid > .svc:last-child:nth-child(odd) .svc__n { top: 24px; right: auto; left: -26px; }
+}
+
+@media (max-width: 760px) {
+  .hero { min-height: 600px; }
+  .hero__controls { bottom: 24px; gap: 16px; }
+  .hero__arrows button { width: 42px; height: 42px; }
+  .hero__count { display: none; }
+  .hero__scroll { display: none; }
+  .services__grid, .news__grid, .route__facts { grid-template-columns: 1fr; }
+  .intro__seal { right: 10px; width: 108px; height: 108px; }
+  .intro__stats { grid-template-columns: 1fr 1fr; }
+  .route__counters li { padding: 0 12px; }
+
+  /* En móvil el perfil se desplaza horizontalmente */
+  .profile-scroll { overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+  .profile { min-width: 760px; height: 360px; }
+  .profile__card { position: static; margin-bottom: 14px; }
+  .profile__hint { display: block; font-size: .78rem; color: rgba(255, 255, 255, .5); margin-bottom: 8px; }
+  /* El botón de WhatsApp no tapa las flechas del banner */
+  .hero__arrows { margin-right: 60px; }
+  .hero__content { padding-bottom: 96px; }
+  .hero__pause { display: none !important; }
+  .fcard { min-height: 380px; }
+  .fcard__body { padding: 26px; }
+}
+
+/* V1.1 · Card “Intranet” (I-06): candado en la etiqueta y nota de acceso */
+.fcard__tag .lock { width: 13px; height: 13px; margin-right: 6px; vertical-align: -2px; }
+.fcard__note { margin-top: 10px; font-size: .9rem; color: rgba(255, 255, 255, .78); }
+.fcard--intranet:hover .fcard__go i { background: var(--c-gold); }
+.fcard--intranet:hover .fcard__go svg { stroke: var(--c-night); }

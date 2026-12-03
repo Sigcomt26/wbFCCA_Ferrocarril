@@ -1,0 +1,184 @@
+/* =========================================================
+   viajar.css → estilos exclusivos de Viajar en Tren (FC-03)
+   Bloques: V-01 Introducción + mapa · V-02 Estaciones
+   (V1.1: se retiró el bloque V-03 Proyecto Lima – Chosica)
+   ========================================================= */
+
+/* =========================================================
+   V-01 · INTRODUCCIÓN
+   ========================================================= */
+.trip__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(40px, 6vw, 90px);
+  align-items: center;
+}
+.trip__text .lead { margin-top: 22px; }
+
+/* Datos prácticos (temporada, duración, altura, abrigo) */
+.tips { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 34px 0 36px; }
+.tips li {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: #fff;
+  border: 1px solid var(--c-line);
+  transition: border-color .3s, transform .4s var(--ease), box-shadow .4s;
+}
+.tips li:hover { border-color: var(--c-red); transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+.tips i {
+  flex: none;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: var(--c-sand);
+  transition: background .3s;
+}
+.tips li:hover i { background: var(--c-red); }
+.tips svg { width: 20px; height: 20px; fill: none; stroke: var(--c-red); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+.tips li:hover svg { stroke: #fff; }
+.tips b { display: block; font: 700 .92rem/1.3 var(--f-display); }
+.tips span { font-size: .84rem; color: var(--c-ink-2); line-height: 1.5; }
+
+/* ---- Mapa ilustrado ---- */
+.map { position: relative; border-radius: 28px; box-shadow: var(--shadow-lg); }
+.map__svg { width: 100%; height: auto; border-radius: 28px; }
+.map__mount { opacity: .9; }
+.map__mount--back { fill: rgba(255, 255, 255, .04); }
+.map__sea { font: 500 11px var(--f-mono); fill: rgba(147, 197, 253, .7); letter-spacing: .1em; }
+
+/* Vía: base punteada (durmientes) + trazo que se dibuja */
+.map__track { fill: none; stroke: rgba(255, 255, 255, .25); stroke-width: 7; stroke-dasharray: 2 6; }
+.map__track-live { fill: none; stroke: var(--c-red-light); stroke-width: 3.5; stroke-linecap: round; }
+
+/* Paradas (creadas por JS) */
+.map__stop circle { fill: #1a0f0e; stroke: #fff; stroke-width: 2.5; transition: fill .3s, r .3s; }
+.map__stop.is-peak circle { stroke: var(--c-gold); }
+.map__stop text {
+  font: 600 11px var(--f-display);
+  fill: rgba(255, 255, 255, .9);
+  /* Halo oscuro para que el texto se lea aunque cruce la vía o la montaña */
+  paint-order: stroke;
+  stroke: #1a0f0e;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.map__stop text.alt { font: 400 9.5px var(--f-mono); fill: rgba(255, 255, 255, .45); }
+.map__stop { opacity: 0; transition: opacity .5s; cursor: pointer; }
+.map.is-drawn .map__stop { opacity: 1; }
+.map__stop.is-active circle,
+.map__stop:hover circle { fill: var(--c-gold); }
+.map__stop.is-active text:not(.alt) { fill: var(--c-gold); }
+
+.map__train { opacity: 0; transition: opacity .4s; filter: drop-shadow(0 0 8px rgba(244, 196, 0, .7)); }
+.map.is-drawn .map__train { opacity: 1; }
+
+.map__north {
+  position: absolute;
+  top: 22px; right: 22px;
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .25);
+  color: #fff;
+  font: 700 .8rem var(--f-display);
+}
+.map__north::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  border: 5px solid transparent;
+  border-bottom: 7px solid var(--c-gold);
+}
+.map figcaption {
+  position: absolute;
+  left: 22px; top: 24px;
+  font: 500 .72rem var(--f-mono);
+  color: rgba(255, 255, 255, .5);
+}
+
+/* =========================================================
+   V-02 · ESTACIONES (tabla)
+   ========================================================= */
+.stations-sec .section-head .lead { max-width: 40ch; }
+.st-table {
+  border-radius: var(--radius-lg);
+  background: #fff;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.st-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 1.3fr .5fr 2fr;
+  gap: 20px;
+  align-items: center;
+  padding: 18px 28px;
+  border-top: 1px solid var(--c-line);
+  transition: background .3s;
+}
+/* Barra roja a la izquierda que aparece al pasar el mouse */
+.st-row::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--c-red);
+  transform: scaleY(0);
+  transition: transform .4s var(--ease);
+}
+.st-row:not(.st-row--head):hover { background: var(--c-cream); }
+.st-row:not(.st-row--head):hover::before { transform: scaleY(1); }
+.st-row--head {
+  border-top: 0;
+  background: var(--c-night);
+  color: rgba(255, 255, 255, .7);
+  font: 600 .72rem/1.2 var(--f-display);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.st-row > span:last-child { color: var(--c-ink-2); font-size: .92rem; }
+.st-row--head > span:last-child { color: inherit; font-size: inherit; }
+
+/* Nombre con punto de “parada” */
+.st-name { display: flex; align-items: center; gap: 12px; font: 700 1rem/1.3 var(--f-display); }
+.st-name i { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--c-red); background: #fff; }
+.st-row--peak .st-name i { border-color: var(--c-gold); background: var(--c-gold); }
+.st-row--peak .st-name { color: var(--c-red); }
+
+/* Altitud con barra proporcional (ancho calculado por JS en --w) */
+.st-alt { display: flex; align-items: center; gap: 14px; }
+.st-alt b { width: 52px; font-weight: 500; text-align: right; }
+.st-bar { flex: 1; height: 8px; border-radius: 8px; background: var(--c-sand); overflow: hidden; }
+.st-bar s {
+  display: block;
+  height: 100%;
+  width: var(--w, 0%);
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--c-red), var(--c-gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+.st-table.is-in .st-bar s { transform: scaleX(1); }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  .trip__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .tips { grid-template-columns: 1fr; }
+  /* El mapa se desliza horizontalmente para que los nombres se lean */
+  .map { overflow-x: auto; scrollbar-width: none; }
+  .map__svg { min-width: 560px; }
+  /* La tabla pasa a tarjetas apiladas */
+  .st-row--head { display: none; }
+  .st-row { grid-template-columns: 1fr auto; gap: 8px 16px; padding: 18px 20px; }
+  .st-row .st-alt { grid-column: 1 / -1; order: 3; }
+  .st-row > span:nth-child(3)::before { content: 'km '; color: var(--c-muted); }
+  .st-row > span:last-child { grid-column: 1 / -1; order: 4; }
+}

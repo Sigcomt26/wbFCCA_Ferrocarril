@@ -1,0 +1,268 @@
+/* =========================================================
+   FCCA · Ferrocarril Central Andino — Rediseño web v2
+   base.css → tokens de marca, reset, tipografía, botones y
+   utilidades compartidas por TODAS las páginas.
+   (Al maquetar en Angular este archivo pasa a styles.scss global)
+   ========================================================= */
+
+:root {
+  /* ---- Paleta oficial (extraída del logo FCCA) ---- */
+  --c-red: #bb2d24;          /* rojo principal del isotipo */
+  --c-red-dark: #7e1e18;     /* hover / fondos profundos */
+  --c-red-light: #d4453b;    /* acentos y estados */
+  --c-gold: #f4c400;         /* amarillo del isotipo → CTA */
+  --c-gold-soft: #ffe27a;
+  --c-ink: #231a18;          /* texto principal (negro cálido) */
+  --c-ink-2: #5b4f4b;        /* texto secundario */
+  --c-muted: #8a7d78;
+  --c-cream: #faf6f0;        /* fondo general */
+  --c-sand: #f1e9dd;         /* fondo alterno de secciones */
+  --c-white: #ffffff;
+  --c-night: #1a0f0e;        /* fondo oscuro inmersivo (rojo muy oscuro) */
+  --c-line: rgba(35, 26, 24, .12);
+
+  /* ---- Tipografías ---- */
+  --f-display: 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --f-body: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, monospace; /* cifras técnicas: km, msnm */
+
+  /* ---- Medidas ---- */
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --radius: 18px;
+  --radius-lg: 28px;
+  --topbar-h: 40px;
+  --nav-h: 84px;
+
+  /* ---- Movimiento ---- */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+
+  /* ---- Sombras ---- */
+  --shadow-sm: 0 6px 18px -8px rgba(35, 26, 24, .18);
+  --shadow-md: 0 18px 40px -18px rgba(35, 26, 24, .28);
+  --shadow-lg: 0 30px 70px -28px rgba(35, 26, 24, .4);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  /* Ningún adorno puede generar scroll horizontal en móvil */
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  /* deja espacio para el header fijo al saltar a un ancla */
+  scroll-padding-top: calc(var(--nav-h) + 20px);
+}
+
+body {
+  font-family: var(--f-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--c-ink);
+  background: var(--c-cream);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Bloquea el scroll mientras corre la pantalla de carga o hay un modal abierto */
+body.is-loading,
+body.is-locked { overflow: hidden; }
+
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+
+/* Foco visible para navegación con teclado (accesibilidad) */
+:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.container {
+  width: min(var(--container), 100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+
+/* ---------- Tipografía utilitaria ---------- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--f-display);
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--c-red);
+  margin-bottom: 18px;
+}
+/* Línea corta antes del eyebrow (detalle ferroviario: “riel”) */
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 4px 0 -0.5px currentColor; /* doble línea = riel */
+}
+.eyebrow--light { color: var(--c-gold); }
+
+.title {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  color: var(--c-ink);
+}
+.title em { font-style: normal; color: var(--c-red); }
+.title--light { color: var(--c-white); }
+.title--light em { color: var(--c-gold); }
+
+.lead {
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  color: var(--c-ink-2);
+  max-width: 62ch;
+}
+.lead--light { color: rgba(255, 255, 255, .78); }
+
+/* Cifras técnicas con tipografía mono (km, msnm, túneles) */
+.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- Botones ---------- */
+.btn {
+  --h: 52px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: var(--h);
+  padding: 0 26px;
+  border-radius: 999px;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: .92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .35s var(--ease), color .3s, border-color .3s, box-shadow .3s;
+}
+/* Relleno que “sube” al pasar el mouse */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(101%);
+  transition: transform .45s var(--ease);
+}
+.btn:hover::before { transform: translateY(0); }
+.btn:hover { transform: translateY(-2px); }
+
+.btn svg {
+  width: 18px; height: 18px;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .35s var(--ease);
+}
+.btn:hover svg { transform: translateX(4px); }
+
+/* Dorado: acción principal (Comprar pasajes) */
+.btn--gold { background: var(--c-gold); color: #2a1a00; box-shadow: 0 12px 28px -12px rgba(244, 196, 0, .7); }
+.btn--gold::before { background: #ffd51f; }
+
+/* Rojo: acción secundaria sobre fondo claro */
+.btn--red { background: var(--c-red); color: #fff; }
+.btn--red::before { background: var(--c-red-dark); }
+
+/* Contorno claro sobre fondos oscuros / video */
+.btn--ghost { color: #fff; border: 1.5px solid rgba(255, 255, 255, .45); backdrop-filter: blur(6px); }
+.btn--ghost::before { background: #fff; }
+.btn--ghost:hover { color: var(--c-ink); border-color: #fff; }
+
+/* Contorno oscuro sobre fondos claros */
+.btn--outline { color: var(--c-ink); border: 1.5px solid var(--c-line); }
+.btn--outline::before { background: var(--c-ink); }
+.btn--outline:hover { color: #fff; border-color: var(--c-ink); }
+
+.btn--sm { --h: 40px; padding: 0 18px; font-size: .82rem; }
+
+/* Enlace de texto con flecha (“Ver más »”) */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: .88rem;
+  color: var(--c-red);
+}
+.link-arrow svg {
+  width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .35s var(--ease);
+}
+.link-arrow:hover svg { transform: translateX(5px); }
+
+/* ---------- Secciones ---------- */
+.section { position: relative; padding-block: clamp(72px, 10vw, 130px); }
+.section--sand { background: var(--c-sand); }
+.section--night { background: var(--c-night); color: #fff; }
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(36px, 5vw, 56px);
+  flex-wrap: wrap;
+}
+
+/* ---------- Animación de entrada al hacer scroll ----------
+   El JS agrega .is-in cuando el elemento entra en pantalla.
+   --d permite escalonar (delay) desde el HTML. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* Etiqueta del bloque editable del gestor (solo visible en modo revisión: ?bloques=1).
+   Sirve para que el cliente relacione cada sección con su mantenedor (A-03 … A-06). */
+[data-block] { position: relative; }
+.show-blocks [data-block]::after {
+  content: 'Bloque ' attr(data-block);
+  position: absolute;
+  top: 12px; left: 12px;
+  z-index: 50;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font: 600 .72rem/1.4 var(--f-mono);
+  pointer-events: none;
+}
+
+/* Accesibilidad: quien reduce el movimiento ve todo sin animación */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

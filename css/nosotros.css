@@ -1,0 +1,159 @@
+/* =========================================================
+   nosotros.css → estilos exclusivos de Nosotros (FC-02)
+   Bloques: N-01 Cabecera (layout.css) · N-02 ¿Quiénes somos?
+   N-03 Misión · N-04 Visión · N-05 Aliados (layout.css)
+   ========================================================= */
+
+/* =========================================================
+   N-02 · ¿QUIÉNES SOMOS?
+   ========================================================= */
+.who__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(40px, 7vw, 100px);
+  align-items: center;
+}
+.who__text .lead { margin-top: 22px; }
+.who__text .lead em { font-style: italic; color: var(--c-ink); }
+
+/* Viñetas numeradas con línea de “riel” a la izquierda */
+.who__list { margin-top: 36px; border-left: 2px solid var(--c-line); }
+.who__list li {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding: 16px 0 16px 26px;
+  transition: background .4s;
+}
+/* Marca roja que crece al pasar el mouse sobre la viñeta */
+.who__list li::before {
+  content: '';
+  position: absolute;
+  left: -2px; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--c-red);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .5s var(--ease);
+}
+.who__list li:hover::before { transform: scaleY(1); }
+.who__list i {
+  flex: none;
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: var(--c-sand);
+  color: var(--c-red);
+  font-style: normal;
+  font-size: .8rem;
+  transition: background .4s, color .4s, transform .5s var(--ease);
+}
+.who__list li:hover i { background: var(--c-red); color: #fff; transform: rotate(-8deg); }
+.who__list b { display: block; font: 700 1.05rem/1.3 var(--f-display); margin-bottom: 2px; }
+.who__list span { font-size: .92rem; color: var(--c-ink-2); }
+
+/* Video con dato flotante */
+.who__media { position: relative; }
+.who__frame {
+  aspect-ratio: 5 / 6;
+  border-radius: var(--radius-lg);
+  border-bottom-left-radius: 140px; /* esquina curva, eco de la forma del isotipo */
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.who__frame video { width: 100%; height: 100%; object-fit: cover; }
+.who__stat {
+  position: absolute;
+  right: -24px; top: 40px;
+  padding: 20px 24px;
+  border-radius: var(--radius);
+  background: var(--c-red);
+  color: #fff;
+  box-shadow: 0 24px 40px -20px rgba(187, 45, 36, .8);
+  animation: floatY 5s ease-in-out infinite;
+}
+.who__stat b { display: block; font-size: 2rem; font-weight: 500; line-height: 1; letter-spacing: -.03em; }
+.who__stat > span { display: block; max-width: 16ch; margin-top: 6px; font-size: .8rem; color: rgba(255, 255, 255, .85); }
+@keyframes floatY { 50% { transform: translateY(-10px); } }
+/* Rieles decorativos detrás del video */
+.who__rails {
+  position: absolute;
+  right: -28px; bottom: -28px;
+  z-index: -1;
+  width: 55%; height: 40%;
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(0deg, var(--c-red) 0 3px, transparent 3px 18px);
+  opacity: .16;
+}
+
+/* =========================================================
+   N-03 / N-04 · MISIÓN Y VISIÓN
+   Cada tarjeta se llena con su color al pasar el mouse
+   (mismo comportamiento que las tarjetas de servicios).
+   ========================================================= */
+.mv__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.mv__card {
+  position: relative;
+  padding: clamp(32px, 4vw, 52px);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: var(--shadow-sm);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+/* Relleno de color que sube desde abajo */
+.mv__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--card);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .6s var(--ease);
+}
+.mv__card:hover { transform: translateY(-6px); box-shadow: 0 34px 60px -28px var(--card); }
+.mv__card:hover::before { transform: scaleY(1); }
+
+.mv__icon {
+  width: 64px; height: 64px;
+  display: grid; place-items: center;
+  border-radius: 18px;
+  background: var(--card);
+  margin-bottom: 26px;
+  transition: background .4s, transform .6s var(--ease);
+}
+.mv__icon svg { width: 30px; height: 30px; fill: none; stroke: var(--card-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s; }
+.mv__card:hover .mv__icon { background: var(--card-ink); transform: rotate(-10deg) scale(1.05); }
+.mv__card:hover .mv__icon svg { stroke: var(--card); }
+
+/* Número grande de fondo */
+.mv__n {
+  position: absolute;
+  right: 28px; top: 18px;
+  font-size: 5.5rem;
+  line-height: 1;
+  color: var(--c-line);
+  transition: color .4s;
+}
+.mv__card:hover .mv__n { color: rgba(255, 255, 255, .18); }
+
+.mv__card h3 { font: 700 1.7rem/1.2 var(--f-display); letter-spacing: -.02em; margin-bottom: 14px; transition: color .4s; }
+.mv__card p { color: var(--c-ink-2); font-size: 1rem; max-width: 52ch; transition: color .4s; }
+.mv__card:hover h3, .mv__card:hover p { color: var(--card-ink); }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  .who__grid { grid-template-columns: 1fr; }
+  .who__media { max-width: 540px; }
+}
+@media (max-width: 760px) {
+  .mv__grid { grid-template-columns: 1fr; }
+  .who__stat { right: 12px; top: 16px; padding: 14px 18px; }
+  .who__stat b { font-size: 1.6rem; }
+  /* Rieles decorativos dentro de la pantalla (evita scroll horizontal) */
+  .who__rails { right: 0; bottom: -16px; }
+}

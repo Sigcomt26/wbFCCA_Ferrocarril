@@ -1,0 +1,263 @@
+/* =========================================================
+   contacto.css → Contáctenos (FC-09)
+   Bloques: K-01 Formulario · K-02 Datos de contacto + mapa
+   ========================================================= */
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(36px, 5vw, 70px);
+  align-items: start;
+}
+.contact__form-wrap .lead { margin: 18px 0 34px; }
+
+/* =========================================================
+   K-01 · FORMULARIO
+   Campos con etiqueta flotante: el texto sube al escribir
+   ========================================================= */
+.cform { display: grid; gap: 18px; }
+.cform[hidden] { display: none; }
+.cform__row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+.field { position: relative; }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  height: 60px;
+  padding: 24px 18px 8px;
+  border-radius: 14px;
+  border: 1.5px solid var(--c-line);
+  background: #fff;
+  font-size: .98rem;
+  outline: none;
+  appearance: none;
+  transition: border-color .25s, box-shadow .25s;
+}
+.field textarea { height: auto; min-height: 150px; padding-top: 28px; resize: vertical; line-height: 1.6; }
+.field label {
+  position: absolute;
+  left: 19px; top: 20px;
+  font-size: .95rem;
+  color: var(--c-muted);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform .25s var(--ease), color .25s;
+}
+.field label em { font-style: normal; font-size: .85em; opacity: .7; }
+/* Etiqueta arriba cuando hay foco o contenido */
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label,
+.field textarea:focus + label,
+.field textarea:not(:placeholder-shown) + label,
+.field select:focus + label,
+.field select:valid + label { transform: translateY(-11px) scale(.78); color: var(--c-red); }
+.field input:focus,
+.field select:focus,
+.field textarea:focus { border-color: var(--c-red); box-shadow: 0 0 0 4px rgba(187, 45, 36, .1); }
+
+/* Flecha del select */
+.field--select::after {
+  content: '';
+  position: absolute;
+  right: 20px; top: 26px;
+  width: 8px; height: 8px;
+  border-right: 2px solid var(--c-red);
+  border-bottom: 2px solid var(--c-red);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.field select { cursor: pointer; padding-right: 44px; }
+
+/* Estados: error (rojo + mensaje) y válido (check verde) */
+.field__err { display: block; min-height: 0; margin-top: 6px; font-size: .78rem; color: var(--c-red); }
+.field__err:empty { display: none; }
+.field.is-error input,
+.field.is-error select,
+.field.is-error textarea { border-color: var(--c-red); background: #fff7f6; }
+.field.is-ok::before {
+  content: '';
+  position: absolute;
+  right: 16px; top: 20px;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: #2f8f4e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat;
+  animation: pop .35s var(--ease);
+  z-index: 1;
+}
+.field--select.is-ok::before { right: 44px; }
+@keyframes pop { from { transform: scale(0); } }
+.field__count { position: absolute; right: 16px; bottom: 12px; font: 500 .74rem var(--f-mono); color: var(--c-muted); }
+.field--area .field__err { margin-top: 6px; }
+
+/* Anti-spam */
+.captcha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--c-sand);
+  font-size: .92rem;
+}
+.captcha__icon svg { width: 22px; height: 22px; fill: none; stroke: var(--c-red); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.captcha b { font: 600 1rem var(--f-mono); }
+.captcha input {
+  width: 64px; height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid var(--c-line);
+  text-align: center;
+  font: 600 1rem var(--f-mono);
+  outline: none;
+  transition: border-color .25s;
+}
+.captcha input:focus { border-color: var(--c-red); }
+.captcha.is-ok input { border-color: #2f8f4e; background: #f1fbf4; }
+.captcha.is-error input { border-color: var(--c-red); }
+.captcha .field__err { width: 100%; margin: 0; }
+
+/* Casilla personalizada */
+.check { display: flex; align-items: center; gap: 12px; font-size: .92rem; cursor: pointer; }
+.check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.check__box {
+  flex: none;
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--c-line);
+  background: #fff;
+  transition: background .25s, border-color .25s;
+}
+.check input:checked + .check__box {
+  background: var(--c-red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 14px no-repeat;
+  border-color: var(--c-red);
+}
+.check input:focus-visible + .check__box { outline: 2px solid var(--c-gold); outline-offset: 2px; }
+.check.is-error .check__box { border-color: var(--c-red); }
+.check a { color: var(--c-red); text-decoration: underline; text-underline-offset: 3px; }
+.check__err { margin-top: -10px; }
+
+/* Botón enviar con estado “enviando” */
+.cform__send { justify-self: start; margin-top: 6px; }
+.cform__spinner {
+  display: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .35);
+  border-top-color: #fff;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.cform__send.is-loading .cform__spinner { display: block; }
+.cform__send.is-loading svg { display: none; }
+.cform__send.is-loading .cform__label::after { content: '…'; }
+
+/* Sacudida cuando hay errores al enviar */
+.cform.shake { animation: shake .45s; }
+@keyframes shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* Confirmación */
+.csent {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 50px 30px;
+  border-radius: var(--radius-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  outline: none;
+  animation: lbIn .5s var(--ease);
+}
+.csent[hidden] { display: none; }
+@keyframes lbIn { from { opacity: 0; transform: scale(.95); } }
+.csent__icon svg { width: 76px; height: 76px; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.csent__icon circle { stroke: #2f8f4e; stroke-dasharray: 151; stroke-dashoffset: 151; animation: draw .6s var(--ease) forwards; }
+.csent__icon path { stroke: #2f8f4e; stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .4s .5s var(--ease) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.csent h3 { font: 700 1.6rem var(--f-display); }
+.csent p { color: var(--c-ink-2); max-width: 42ch; margin-bottom: 10px; }
+
+/* =========================================================
+   K-02 · DATOS DE CONTACTO + MAPA
+   ========================================================= */
+.cinfo { position: sticky; top: 100px; display: grid; gap: 18px; }
+.cinfo__card {
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  background: var(--c-night);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+/* Resplandor de marca en la esquina */
+.cinfo__card::before {
+  content: '';
+  position: absolute;
+  right: -80px; top: -80px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(187, 45, 36, .55), transparent 70%);
+}
+.cinfo__card h2 { position: relative; font: 700 1.35rem var(--f-display); margin-bottom: 22px; }
+.cinfo__card ul { position: relative; display: grid; gap: 4px; }
+.cinfo__card li { display: flex; gap: 14px; align-items: flex-start; }
+.cinfo__card li > a,
+.cinfo__card li > span { display: block; flex: 1; padding: 8px 10px; margin: -2px -10px; border-radius: 12px; font-size: .95rem; transition: background .3s; }
+.cinfo__card li > a:hover { background: rgba(255, 255, 255, .07); }
+.cinfo__card small { display: block; font: 600 .66rem/1.6 var(--f-display); letter-spacing: .16em; text-transform: uppercase; color: var(--c-gold); }
+.cinfo__card i {
+  flex: none;
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .07);
+  margin-top: 4px;
+}
+.cinfo__card i svg { width: 18px; height: 18px; fill: none; stroke: var(--c-red-light); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.cinfo__status { position: relative; display: flex; align-items: center; gap: 10px; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .84rem; color: rgba(255, 255, 255, .75); }
+.cinfo__status i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.cinfo__status.is-open i { background: #3ccf6a; box-shadow: 0 0 0 0 rgba(60, 207, 106, .6); animation: live 1.8s infinite; }
+.cinfo__status.is-closed i { background: #8a7d78; }
+@keyframes live { 70% { box-shadow: 0 0 0 10px rgba(60, 207, 106, 0); } 100% { box-shadow: 0 0 0 0 rgba(60, 207, 106, 0); } }
+
+.cinfo__map {
+  position: relative;
+  height: 280px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--c-sand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bb2d24' stroke-width='1.5'%3E%3Cpath d='M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z'/%3E%3Ccircle cx='12' cy='10' r='2.5'/%3E%3C/svg%3E") center / 48px no-repeat;
+  box-shadow: var(--shadow-sm);
+}
+.cinfo__map iframe { width: 100%; height: 100%; border: 0; filter: grayscale(.35) contrast(1.05); transition: filter .4s; }
+.cinfo__map:hover iframe { filter: none; }
+.cinfo__route {
+  position: absolute;
+  right: 14px; bottom: 14px;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--c-red);
+  color: #fff;
+  font: 600 .84rem var(--f-display);
+  box-shadow: var(--shadow-md);
+  transition: transform .3s var(--ease), background .3s;
+}
+.cinfo__route:hover { transform: translateY(-2px); background: var(--c-red-dark); }
+.cinfo__route svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1024px) {
+  .contact__grid { grid-template-columns: 1fr; }
+  .cinfo { position: static; }
+}
+@media (max-width: 640px) {
+  .cform__row { grid-template-columns: 1fr; }
+  .cinfo__card { padding: 24px; }
+  .cform__send { width: 100%; }
+}
