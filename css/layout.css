@@ -165,15 +165,18 @@ body::after {
 .nav__logo img { height: 100%; width: auto; transition: opacity .35s; }
 .nav__logo .logo-color { position: absolute; inset: 0 auto auto 0; opacity: 0; }
 
-.menu { display: flex; align-items: center; gap: 2px; }
-.menu > li { position: relative; }
+/* El menú ocupa todo el espacio después del logo y reparte las opciones: al cambiar
+   de idioma (textos más cortos en inglés) no se corre hacia un lado */
+.nav__in > nav { flex: 1; min-width: 0; }
+.menu { display: flex; align-items: center; justify-content: space-between; gap: 2px; }
+.menu > li { position: relative; flex: none; }
 .menu > li > a,
 .menu > li > button {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 14px;
+  padding: 10px 12px;
   font-size: .9rem;
   font-weight: 500;
   opacity: .9;
@@ -184,7 +187,7 @@ body::after {
 .menu > li > button::after {
   content: '';
   position: absolute;
-  left: 14px; right: 14px; bottom: 4px;
+  left: 12px; right: 12px; bottom: 4px;
   height: 2px;
   background: var(--c-gold);
   transform: scaleX(0);
@@ -1212,6 +1215,10 @@ body::after {
   color: var(--ec, var(--c-red));
   box-shadow: inset 0 -4px 0 var(--ec, var(--c-red));
 }
+/* Logo real de la entidad (mismo tratamiento que la web de Ferrovías) */
+.ent-logo--img { display: flex; align-items: center; justify-content: center; width: 116px; height: 58px; padding: 6px 8px; border-radius: 10px; box-shadow: none; overflow: hidden; }
+.ent-logo--img img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.ent-tile .ent-logo--img { width: 160px; height: 78px; padding: 8px 10px; }
 /* “+ N más”: último espacio de la fila */
 .ent-card--more { justify-content: center; background: var(--c-red); color: #fff; cursor: pointer; }
 .ent-card--more b { font: 800 1.5rem/1 var(--f-display); }
@@ -1284,3 +1291,10 @@ body::after {
 /* V1.2 · enlace discreto Intranet (Gestor de Reclamaciones) del footer: más tenue que el resto */
 .footer__links a.footer__intranet { opacity: .6; font-size: .85em; }
 .footer__links a.footer__intranet:hover { opacity: 1; }
+
+/* Entidades con logo en móvil (mismo criterio que Ferrovías) */
+@media (max-width: 640px) {
+  .ent-tile .ent-logo--img { width: 96px; height: 52px; padding: 5px 6px; }
+  .ent-card .ent-logo--img { width: 100px; height: 50px; }
+  .ent-tile { grid-template-columns: auto 1fr auto; }
+}

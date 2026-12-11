@@ -224,8 +224,8 @@
         </div>
         <!-- Abre el panel de Entidades (mismo del botón flotante, FC-15) -->
         <button type="button" class="btn btn--ghost" data-ent-open><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="ent.btn">Entidades</span></button>
-        <!-- Libro de Reclamaciones también en el menú móvil: lleva al login de FVCA -->
-        <a href="../Ferrovias WEB_v2/index.html?intranet=1" class="btn btn--ghost" data-fvca-login target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20h2V7M8 9h6M8 13h6"/></svg><span data-i18n="footer.claims">Libro de Reclamaciones</span></a>
+        <!-- Libro de Reclamaciones también en el menú móvil: hoja de reclamación INDECOPI de FCCA (FC-15) -->
+        <a href="libro-de-reclamaciones.html" class="btn btn--ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20h2V7M8 9h6M8 13h6"/></svg><span data-i18n="footer.claims">Libro de Reclamaciones</span></a>
         <a href="#" class="btn btn--gold" data-i18n="cta.buy">Comprar pasajes</a>
         <p>(01) 390-5858 anx. 222 · informes@fcca.com.pe</p>
       </div>
@@ -341,7 +341,7 @@
           <li><a href="#" data-i18n="footer.report">Buzón de denuncias</a></li>
           <li><a href="#" data-i18n="footer.privacy">Política de privacidad</a></li>
           <!-- Enlace discreto al login del Gestor de Reclamaciones (mismo botón Intranet de FVCA) -->
-          <li><a href="../Ferrovias WEB_v2/index.html?intranet=1" class="footer__intranet" data-fvca-login target="_blank" rel="noopener" data-i18n="footer.intranet">Intranet (Gestor de Reclamaciones)</a></li>
+          <li><a href="../Ferrovias WEB_v2/gestor-reclamaciones/ingreso.html" class="footer__intranet" data-fvca-login target="_blank" rel="noopener" data-i18n="footer.intranet">Intranet (Gestor de Reclamaciones)</a></li>
         </ul>
       </nav>
 
@@ -378,9 +378,9 @@
 
     <!-- Libro de Reclamaciones + Aceptamos (medios de pago) -->
     <div class="container footer__legal">
-      <!-- Libro de Reclamaciones: redirige al ingreso (login) del Gestor de Reclamaciones alojado en Ferrovías (FVCA).
-           URL configurable; en producción: dirección del gestor en el servidor de Ferrovías. -->
-      <a href="../Ferrovias WEB_v2/index.html?intranet=1" class="claims" data-fvca-login target="_blank" rel="noopener">
+      <!-- Libro de Reclamaciones (consumidores): hoja de reclamación INDECOPI de FCCA (FC-15 a FC-17).
+           El personal entra al Gestor de Reclamaciones (alojado en Ferrovías) con el enlace Intranet de la columna FCCA Enlaces. -->
+      <a href="libro-de-reclamaciones.html" class="claims">
         <svg viewBox="0 0 24 24"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20h2V7M8 9h6M8 13h6"/></svg>
         <span><span data-i18n="footer.claims">Libro de Reclamaciones</span><small>Conforme al D.S. 011-2011-PCM</small></span>
       </a>

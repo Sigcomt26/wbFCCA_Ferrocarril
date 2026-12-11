@@ -15,18 +15,19 @@
 (function () {
   'use strict';
 
-  /* Entidades de EJEMPLO (en producción: Gestor A-18). logo: archivo subido
-     en el gestor; aquí se usa un monograma con la sigla mientras no hay logo. */
+  /* Entidades de EJEMPLO (en producción: Gestor A-18), las mismas de la web de Ferrovías
+     con Ferrovías en primer lugar. logo: archivo subido en el gestor (assets/entidades/,
+     PNG sin márgenes, máx. 400×200 px); sin archivo se usa un monograma con la sigla. */
   const ENTIDADES = [
-    { nombre: 'Ferrovías Central Andina', sigla: 'FVCA', color: '#7e1e18', url: 'https://www.ferroviasperu.com.pe' },
-    { nombre: 'OSITRAN', sigla: 'OSI', color: '#1d5d9b', url: 'https://www.gob.pe/ositran' },
-    { nombre: 'Ministerio de Transportes y Comunicaciones', sigla: 'MTC', color: '#b0121b', url: 'https://www.gob.pe/mtc' },
-    { nombre: 'PromPerú', sigla: 'PPE', color: '#c8102e', url: 'https://www.gob.pe/promperu' },
-    { nombre: 'Ministerio de Comercio Exterior y Turismo', sigla: 'MIN', color: '#a31621', url: 'https://www.gob.pe/mincetur' },
-    { nombre: 'Gobierno Regional de Junín', sigla: 'GRJ', color: '#2e7d32', url: 'https://www.regionjunin.gob.pe' },
-    { nombre: 'Municipalidad Provincial de Huancayo', sigla: 'MPH', color: '#5b3a8c', url: 'https://www.munihuancayo.gob.pe' },
-    { nombre: 'Cámara de Comercio de Lima', sigla: 'CCL', color: '#00539b', url: 'https://www.camaralima.org.pe' },
-    { nombre: 'Sociedad Nacional de Minería, Petróleo y Energía', sigla: 'SNM', color: '#8a5a00', url: 'https://www.snmpe.org.pe' }
+    { nombre: 'Ferrovías Central Andina', sigla: 'FVCA', color: '#7e1e18', logo: 'assets/entidades/fvca.png', url: 'https://www.ferroviasperu.com.pe' },
+    { nombre: 'OSITRAN', sigla: 'OSI', color: '#1d5d9b', logo: 'assets/entidades/ositran.png', url: 'https://www.gob.pe/ositran' },
+    { nombre: 'Ministerio de Transportes y Comunicaciones', sigla: 'MTC', color: '#b0121b', logo: 'assets/entidades/mtc.png', url: 'https://www.gob.pe/mtc' },
+    { nombre: 'ProInversión', sigla: 'PRO', color: '#0b6e4f', logo: 'assets/entidades/proinversion.png', url: 'https://www.gob.pe/proinversion' },
+    { nombre: 'Gobierno Regional de Junín', sigla: 'GRJ', color: '#2e7d32', logo: 'assets/entidades/gr-junin.png', url: 'https://www.regionjunin.gob.pe' },
+    { nombre: 'Gobierno Regional de Pasco', sigla: 'GRP', color: '#6a4c93', logo: 'assets/entidades/gr-pasco.png', url: 'https://www.regionpasco.gob.pe' },
+    { nombre: 'Municipalidad Provincial de Huancayo', sigla: 'MPH', color: '#5b3a8c', logo: 'assets/entidades/mp-huancayo.png', url: 'https://www.munihuancayo.gob.pe' },
+    { nombre: 'Autoridad Portuaria Nacional', sigla: 'APN', color: '#00539b', logo: 'assets/entidades/apn.png', url: 'https://www.gob.pe/apn' },
+    { nombre: 'Sociedad Nacional de Minería, Petróleo y Energía', sigla: 'SNM', color: '#8a5a00', logo: 'assets/entidades/snmpe.png', url: 'https://www.snmpe.org.pe' }
   ];
 
   const CARD = 140, GAP = 12;          // medidas de la especificación (px)
@@ -34,7 +35,10 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
   const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-  const logo = (e) => '<span class="ent-logo" style="--ec:' + e.color + '">' + esc(e.sigla) + '</span>';
+  // Logo de la entidad (archivo del gestor). Sin archivo: monograma con la sigla
+  const logo = (e) => e.logo
+    ? '<span class="ent-logo ent-logo--img"><img src="' + e.logo + '" alt="" loading="lazy" /></span>'
+    : '<span class="ent-logo" style="--ec:' + e.color + '">' + esc(e.sigla) + '</span>';
   const card = (e, i) => '<a class="ent-card" href="' + e.url + '" target="_blank" rel="noopener" style="--d:' + (i * 0.04) + 's">' +
     logo(e) + '<span class="ent-card__name">' + esc(e.nombre) + '</span></a>';
 
@@ -98,18 +102,19 @@
 
   /** Pinta la fila: entidades que caben + botón "+" en el último espacio */
   function fill() {
-    if (mobile()) {   // móvil: todas, con desplazamiento horizontal, y el "+" al final
-      row.innerHTML = ENTIDADES.map(card).join('') + moreBtn(0, ENTIDADES.length);
-      return;
+    // Siempre quedan al menos 3 en «+ N más» para que se conozca la ventana con TODAS
+    const KEEP = 3;
+    let slots;
+    if (mobile()) slots = ENTIDADES.length;   // móvil: fila con desplazamiento horizontal
+    else {
+      // (ancho de la ventana − ancho del botón − márgenes) ÷ (140 + 12)
+      // márgenes = 12 px entre pestaña y panel + 24 px al borde izquierdo + padding interno del panel (16 + 16)
+      const margins = 12 + 24 + 32;
+      slots = Math.max(2, Math.floor((window.innerWidth - btn.offsetWidth - margins) / (CARD + GAP)));   // 1366 px → 7 espacios
     }
-    // (ancho de la ventana − ancho del botón − márgenes) ÷ (140 + 12)
-    // márgenes = 12 px entre pestaña y panel + 24 px al borde izquierdo + padding interno del panel (16 + 16)
-    const margins = 12 + 24 + 32;
-    const slots = Math.max(2, Math.floor((window.innerWidth - btn.offsetWidth - margins) / (CARD + GAP)));   // 1366 px → 7 espacios
-    // El último espacio queda siempre para el "+": se muestran como máximo (espacios − 1) entidades
-    const shown = ENTIDADES.slice(0, slots - 1);
-    const more = ENTIDADES.length - shown.length;   // 0 si caben todas
-    row.innerHTML = shown.map(card).join('') + moreBtn(more, shown.length);
+    const n = Math.max(1, Math.min(slots - 1, ENTIDADES.length - KEEP));
+    const shown = ENTIDADES.slice(0, n);
+    row.innerHTML = shown.map(card).join('') + moreBtn(ENTIDADES.length - n, n);
   }
 
   let lastFocus = null;

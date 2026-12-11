@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Zoom habilitado (en la web actual está bloqueado) → accesibilidad (FC-10) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Antes de pintar: si ya se vio la pantalla de carga en esta sesión, se oculta
+       y, si venimos de otra página del sitio, la cortina de colores empieza cerrada -->
+  <script>
+    try {
+      // ?loader=1 fuerza la pantalla de carga (útil en la presentación)
+      if (/[?&]loader=1/.test(location.search)) sessionStorage.removeItem('fcca-loaded');
+      if (sessionStorage.getItem('fcca-loaded')) document.documentElement.classList.add('is-return');
+      // Sesión de invitado vigente (30 min) → candado abierto desde el primer pintado
+      var g = JSON.parse(sessionStorage.getItem('fccaGuest') || 'null');
+      if (g && Date.now() - g.last < 1800000) document.documentElement.classList.add('is-guest');
+      if (sessionStorage.getItem('fcca-wipe')) {
+        document.documentElement.classList.add('is-wipe-in');
+        sessionStorage.removeItem('fcca-wipe');
+      }
+    } catch (e) { /* sin almacenamiento: se muestra el loader normal */ }
+  </script>
+  <title>Libro de Reclamaciones · Ferrocarril Central Andino</title>
+  <meta name="description" content="Libro de Reclamaciones virtual de Ferrocarril Central Andino S.A. (INDECOPI): registra tu reclamo o queja, consulta su estado y revisa los reclamos registrados." />
+  <meta name="theme-color" content="#1a0f0e" />
+  <link rel="icon" href="assets/isotipo.png" />
+
+  <!-- Tipografías: Sora (títulos), Plus Jakarta Sans (texto), IBM Plex Mono (cifras técnicas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Estilos: base (tokens) → layout (globales) → página -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/libro.css" />
+</head>
+
+<!-- data-page: ítem activo del menú -->
+<body class="is-loading" data-page="libro">
+
+  <!-- ===================================================== -->
+  <!-- PANTALLA DE CARGA (global)                             -->
+  <!-- El perfil de la ruta se dibuja y la altitud sube       -->
+  <!-- de Lima (150 msnm) a Galera (4,781 msnm).              -->
+  <!-- ===================================================== -->
+  <div class="loader" id="loader" role="status" aria-label="Cargando sitio">
+    <div class="loader__inner">
+      <div class="loader__head">
+        <img src="assets/isotipo.png" alt="" />
+        <p><b>Ferrocarril Central Andino</b>Lima · Galera · Huancayo</p>
+      </div>
+
+      <!-- Perfil simplificado de la ruta (mismo trazo que la sección I-04) -->
+      <svg class="loader__profile" viewBox="0 0 600 160" aria-hidden="true">
+        <path class="loader__base" d="M0 150 H600" />
+        <path class="loader__line" id="loaderLine"
+              d="M0 146 C60 140 90 128 120 118 S190 92 230 70 S300 14 330 10 S380 40 400 52 S470 66 520 72 S580 76 600 76" />
+        <circle class="loader__dot" id="loaderDot" r="6" cx="0" cy="146" />
+      </svg>
+
+      <div class="loader__meta">
+        <div class="loader__alt"><span id="loaderAlt">150</span><small>msnm</small></div>
+        <div class="loader__station"><b id="loaderStation">Lima</b><span id="loaderPct">0</span>%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- CABECERA (global) · Barra superior + menú principal    -->
+  <!-- Teléfonos, WhatsApp, correo y URL de compra:           -->
+  <!-- Configuración general del gestor (A-02)                -->
+  <!-- ===================================================== -->
+  <header class="site-header" id="siteHeader">
+
+    <!-- Barra superior -->
+    <div class="topbar">
+      <div class="container topbar__in">
+        <div class="topbar__left">
+          <!-- Selector de idioma ES | EN -->
+          <div class="lang" role="group" aria-label="Idioma">
+            <button type="button" class="is-active" data-lang="es" aria-pressed="true">ES</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <div class="topbar__contact">
+            <a href="tel:+5113905858">
+              <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+              (01) 390-5858 anx. 222
+            </a>
+            <a href="https://wa.me/51989016789" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+              +51 989 016 789
+            </a>
+            <a href="mailto:informes@fcca.com.pe" class="hide-md">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+              informes@fcca.com.pe
+            </a>
+          </div>
+        </div>
+        <div class="topbar__right">
+          <!-- URL de compra configurable (A-02) -->
+          <a href="#" class="btn btn--gold btn--sm" data-i18n="cta.buy">Comprar pasajes</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú principal (estructura del menú de la web actual) -->
+    <div class="nav">
+      <div class="container nav__in">
+        <a href="index.html" class="nav__logo" aria-label="FCCA · Ir al inicio">
+          <img class="logo-white" src="assets/logo-fcca-white.png" alt="FCCA Ferrocarril Central Andino S.A." width="783" height="231" />
+          <img class="logo-color" src="assets/logo-fcca-full.png" alt="" width="783" height="231" />
+        </a>
+
+        <nav aria-label="Principal">
+          <ul class="menu">
+            <li><a href="index.html" data-nav="inicio" data-i18n="nav.home">Inicio</a></li>
+            <!-- Nosotros con submenús (V1.1): los nombres los enviará FCCA;
+                 se editan y se pueden ocultar con el ojo en el gestor (A-05) -->
+            <li class="has-sub has-sub--list">
+              <a href="nosotros.html" data-nav="nosotros" data-i18n="nav.about">Nosotros</a>
+              <button type="button" class="sub-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Abrir submenú Nosotros">
+                <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="submenu submenu--list">
+                <a href="nosotros.html"><i><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></i><span data-i18n="nav.ab1">Submenú 1<small>Nombre por definir con FCCA</small></span></a>
+                <a href="nosotros.html"><i><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/></svg></i><span data-i18n="nav.ab2">Submenú 2<small>Nombre por definir con FCCA</small></span></a>
+                <a href="nosotros.html"><i><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg></i><span data-i18n="nav.ab3">Submenú 3<small>Nombre por definir con FCCA</small></span></a>
+              </div>
+            </li>
+            <li><a href="viajar-en-tren.html" data-nav="viajar" data-i18n="nav.travel">Viajar en Tren</a></li>
+            <!-- Submenú Nuestros Coches › Clásicos / Turísticos -->
+            <li class="has-sub">
+              <!-- El texto lleva a la página FC-04; el submenú se abre al pasar el mouse
+                   o con la flecha (teclado / táctil) -->
+              <a href="nuestros-coches.html" data-nav="coches" data-i18n="nav.coaches">Nuestros Coches</a>
+              <button type="button" class="sub-toggle" aria-expanded="false" aria-haspopup="true" aria-label="Abrir submenú Nuestros Coches">
+                <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="submenu">
+                <a href="coches-clasicos.html">
+                  <figure><img src="assets/coche-clasico-1.jpg" alt="" loading="lazy" /></figure>
+                  <span data-i18n="nav.classic">Coches Clásicos<small>Tradición desde 1950</small></span>
+                </a>
+                <a href="coches-turisticos.html">
+                  <figure><img src="assets/coche-turistico-1.jpg" alt="" loading="lazy" /></figure>
+                  <span data-i18n="nav.tourist">Coches Turísticos<small>Ventanales panorámicos</small></span>
+                </a>
+              </div>
+            </li>
+            <li><a href="servicios-corporativos.html" data-nav="servicios" data-i18n="nav.corporate">Servicios Corporativos</a></li>
+            <li><a href="noticias.html" data-nav="noticias" data-i18n="nav.news">Noticias</a></li>
+            <!-- Proyectos: PÚBLICOS, sin candado ni acceso (FC-09) -->
+            <li><a href="proyectos.html" data-nav="proyectos" data-i18n="nav.projects">Proyectos</a></li>
+            <!-- Intranet: ÚNICO menú con candado (FC-11). Sin sesión abre el acceso
+                 de invitados; con sesión, el candado se abre y lleva a sus proyectos privados -->
+            <li><a href="intranet.html" data-nav="intranet" class="nav-lock" data-guest-link><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path class="lock__closed" d="M8 11V8a4 4 0 0 1 8 0v3"/><path class="lock__open" d="M8 11V8a4 4 0 0 1 7.6-1.7"/></svg><span data-i18n="nav.intranet">Intranet</span></a></li>
+            <li><a href="contactenos.html" data-nav="contacto" data-i18n="nav.contact">Contáctenos</a></li>
+          </ul>
+        </nav>
+
+        <!-- Hamburguesa (móvil) -->
+        <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <!-- Barra de avance de lectura (se llena al hacer scroll) -->
+      <span class="nav__progress" id="navProgress" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <!-- ===================================================== -->
+  <!-- MENÚ MÓVIL (FC-10 · menú abierto)                      -->
+  <!-- ===================================================== -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__shade" data-close-drawer></div>
+    <aside class="drawer__panel" aria-label="Menú">
+      <div class="drawer__top">
+        <img src="assets/logo-fcca-white.png" alt="FCCA" />
+        <button class="drawer__close" type="button" aria-label="Cerrar menú" data-close-drawer>
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <ul class="drawer__menu">
+        <li><a href="index.html" data-nav="inicio" style="--i:0" data-i18n="nav.home">Inicio</a></li>
+        <li class="drawer__has-sub">
+          <button type="button" style="--i:1" aria-expanded="false">
+            <span data-i18n="nav.about">Nosotros</span>
+            <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="drawer__sub">
+            <ul>
+              <li><a href="nosotros.html" data-nav="nosotros" data-i18n="nav.aboutall">Ver Nosotros</a></li>
+              <li><a href="nosotros.html" data-i18n="nav.abt1">Submenú 1 (por definir)</a></li>
+              <li><a href="nosotros.html" data-i18n="nav.abt2">Submenú 2 (por definir)</a></li>
+              <li><a href="nosotros.html" data-i18n="nav.abt3">Submenú 3 (por definir)</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="viajar-en-tren.html" data-nav="viajar" style="--i:2" data-i18n="nav.travel">Viajar en Tren</a></li>
+        <li class="drawer__has-sub">
+          <button type="button" style="--i:3" aria-expanded="false">
+            <span data-i18n="nav.coaches">Nuestros Coches</span>
+            <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="drawer__sub">
+            <ul>
+              <li><a href="nuestros-coches.html" data-nav="coches" data-i18n="nav.allcoaches">Ver todos los coches</a></li>
+              <li><a href="coches-clasicos.html">Coches Clásicos</a></li>
+              <li><a href="coches-turisticos.html">Coches Turísticos</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="servicios-corporativos.html" data-nav="servicios" style="--i:4" data-i18n="nav.corporate">Servicios Corporativos</a></li>
+        <li><a href="noticias.html" data-nav="noticias" style="--i:5" data-i18n="nav.news">Noticias</a></li>
+        <li><a href="proyectos.html" data-nav="proyectos" style="--i:6" data-i18n="nav.projects">Proyectos</a></li>
+        <li><a href="intranet.html" data-nav="intranet" style="--i:7" class="nav-lock" data-guest-link><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path class="lock__closed" d="M8 11V8a4 4 0 0 1 8 0v3"/><path class="lock__open" d="M8 11V8a4 4 0 0 1 7.6-1.7"/></svg><span data-i18n="nav.intranet">Intranet</span></a></li>
+        <li><a href="contactenos.html" data-nav="contacto" style="--i:8" data-i18n="nav.contact">Contáctenos</a></li>
+      </ul>
+      <div class="drawer__foot">
+        <div class="lang" role="group" aria-label="Idioma">
+          <button type="button" class="is-active" data-lang="es">ES</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <!-- Abre el panel de Entidades (mismo del botón flotante, FC-15) -->
+        <button type="button" class="btn btn--ghost" data-ent-open><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="ent.btn">Entidades</span></button>
+        <!-- Libro de Reclamaciones también en el menú móvil: hoja de reclamación INDECOPI de FCCA (FC-15) -->
+        <a href="libro-de-reclamaciones.html" class="btn btn--ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20h2V7M8 9h6M8 13h6"/></svg><span data-i18n="footer.claims">Libro de Reclamaciones</span></a>
+        <a href="#" class="btn btn--gold" data-i18n="cta.buy">Comprar pasajes</a>
+        <p>(01) 390-5858 anx. 222 · informes@fcca.com.pe</p>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+
+    <!-- ===================================================== -->
+    <!-- FC-15 · LIBRO DE RECLAMACIONES (INDECOPI)              -->
+    <!-- Se entra desde el enlace y el ícono del footer (y del menú móvil).
+         Independiente del libro de FVCA: BD propia en la misma nube.
+         Lo atiende el equipo en el Gestor de Reclamaciones (libro FCCA). -->
+    <!-- ===================================================== -->
+    <section class="page-hero">
+      <div class="page-hero__bg">
+        <img src="assets/locomotora-fcca.jpg" alt="" />
+      </div>
+      <span class="page-hero__word" aria-hidden="true">RECLAMOS</span>
+      <div class="container">
+        <nav class="crumbs" aria-label="Estás aquí">
+          <span class="sr-only" data-i18n="crumbs.here">Estás aquí:</span>
+          <a href="index.html" class="crumbs__home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h5v-6h4v6h5V10"/></svg><span data-i18n="nav.home">Inicio</span></a>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          <span aria-current="page" data-i18n="footer.claims">Libro de Reclamaciones</span>
+        </nav>
+        <p class="eyebrow eyebrow--light">Conforme al D.S. 011-2011-PCM</p>
+        <h1 class="page-hero__title" data-split data-i18n="lb.title">Libro de <em>Reclamaciones</em></h1>
+        <p class="page-hero__lead" data-i18n="lb.lead">Registra tu reclamo o queja, consulta su estado con tu código y revisa los reclamos registrados. Te respondemos en un plazo no mayor a 15 días hábiles.</p>
+      </div>
+    </section>
+
+    <section class="lb">
+      <div class="container">
+        <!-- Pestañas -->
+        <div class="lb__tabs" role="tablist" aria-label="Libro de Reclamaciones">
+          <button type="button" role="tab" id="tab-registrar" aria-controls="lb-registrar" aria-selected="true" data-lb-tab="registrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i18n="lb.t1">Registrar reclamo</span></button>
+          <button type="button" role="tab" id="tab-consultar" aria-controls="lb-consultar" aria-selected="false" tabindex="-1" data-lb-tab="consultar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i18n="lb.t2">Consultar mi reclamo</span></button>
+          <button type="button" role="tab" id="tab-registrados" aria-controls="lb-registrados" aria-selected="false" tabindex="-1" data-lb-tab="registrados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span data-i18n="lb.t3">Reclamos registrados</span></button>
+        </div>
+
+        <!-- ================= FC-15 · REGISTRAR ================= -->
+        <div class="lb__pan" role="tabpanel" id="lb-registrar" aria-labelledby="tab-registrar">
+          <form class="lb-card" id="lbForm" novalidate>
+            <div class="lb-prov">
+              <div>
+                <h2 data-i18n="lb.sheet">Hoja de Reclamación</h2>
+                <p><b>Ferrocarril Central Andino S.A.</b> · RUC 20432348114<br />Av. Circunvalación Golf Los Incas 170, Edificio MORE, Of. 302, Santiago de Surco, Lima</p>
+              </div>
+              <dl>
+                <dt>N.º de hoja</dt><dd>Se asigna al enviar</dd>
+                <dt>Fecha</dt><dd id="lbFecha">—</dd>
+              </dl>
+            </div>
+
+            <div class="lb-sec">
+              <h3><b>1</b><span data-i18n="lb.s1">Identificación del consumidor reclamante</span></h3>
+              <div class="lb-grid">
+                <label class="lb-f" style="--c:12"><span>Nombre completo <i>*</i></span><input name="nombre" maxlength="400" autocomplete="name" /><small class="lb-err"></small></label>
+                <label class="lb-f" style="--c:4"><span>Tipo de documento <i>*</i></span><select name="tipoDoc" ><option value="">Seleccione</option><option>DNI</option><option>Carné de extranjería</option><option>Pasaporte</option><option>RUC</option></select><small class="lb-err"></small></label>
+                <label class="lb-f" style="--c:4"><span>N.º de documento <i>*</i></span><input name="doc" maxlength="20" inputmode="numeric" /><small>DNI de 8 dígitos · RUC de 11</small><small class="lb-err"></small></label>
+                <label class="lb-f" style="--c:4"><span>Teléfono <i>*</i></span><input name="telefono" maxlength="20" autocomplete="tel" inputmode="tel" /><small class="lb-err"></small></label>
+                <label class="lb-f" style="--c:7"><span>Domicilio <i>*</i></span><input name="domicilio" maxlength="400" autocomplete="street-address" /><small class="lb-err"></small></label>
+                <label class="lb-f" style="--c:5"><span>Correo electrónico <i>*</i></span><input name="correo" type="email" maxlength="120" autocomplete="email" /><small>Allí recibirás la constancia y la respuesta</small><small class="lb-err"></small></label>
+                <label class="lb-check"><input type="checkbox" name="menor" /> <span>Soy menor de edad (se solicitan los datos del padre, madre o apoderado)</span></label>
+                <div class="lb-minor" id="lbMinor" hidden>
+                  <label class="lb-f" style="--c:8"><span>Nombre completo del padre, madre o apoderado <i>*</i></span><input name="apNombre" maxlength="400" /><small class="lb-err"></small></label>
+                  <label class="lb-f" style="--c:4"><span>N.º de documento <i>*</i></span><input name="apDoc" maxlength="20" /><small class="lb-err"></small></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="lb-sec">
+              <h3><b>2</b><span data-i18n="lb.s2">Identificación del bien contratado</span></h3>
+              <div class="lb-grid">
+                <label class="lb-f" style="--c:8"><span>Servicio contratado <i>*</i></span><input name="servicio" maxlength="400" placeholder="Ej.: Tren Lima – Huancayo, salida 12/10/2026, coche clásico" /><small class="lb-err"></small></label>
+                <label class="lb-f" style="--c:4"><span>Monto reclamado (S/)</span><input name="monto" inputmode="decimal" placeholder="0.00" /><small>Opcional</small><small class="lb-err"></small></label>
+              </div>
+            </div>
+
+            <div class="lb-sec">
+              <h3><b>3</b><span data-i18n="lb.s3">Detalle de la reclamación y pedido del consumidor</span></h3>
+              <div class="lb-grid">
+                <div class="lb-tipo" role="radiogroup" aria-label="Tipo">
+                  <label><input type="radio" name="tipo" value="Reclamo" /><b>Reclamo</b><small>Disconformidad con el producto o servicio.</small></label>
+                  <label><input type="radio" name="tipo" value="Queja" /><b>Queja</b><small>Malestar por la atención al público.</small></label>
+                </div>
+                <label class="lb-f" style="--c:12"><span>Detalle <i>*</i></span><textarea name="detalle" maxlength="2000" data-max="2000" placeholder="Qué pasó, dónde y cuándo"></textarea><small class="lb-count" data-count="detalle"></small><small class="lb-err"></small></label>
+                <label class="lb-f" style="--c:12"><span>Pedido del consumidor <i>*</i></span><textarea name="pedido" maxlength="2000" data-max="2000" placeholder="Qué solicitas a FCCA"></textarea><small class="lb-count" data-count="pedido"></small><small class="lb-err"></small></label>
+                <label class="lb-drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5 12.5 21a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></svg><span><b>Adjuntar archivos (opcional)</b><small>Hasta 5 archivos PDF, JPG, PNG, Word o Excel de hasta 5 MB cada uno.</small></span><input type="file" id="lbFiles" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" /></label>
+                <ul class="lb-files" id="lbFileList"></ul>
+              </div>
+            </div>
+
+            <div class="lb-sec">
+              <div class="lb-grid">
+                <div style="grid-column:1/-1"><label class="lb-captcha"><input type="checkbox" name="robot" /><span>No soy un robot<small>Verificación antispam</small></span></label></div>
+                <label class="lb-check"><input type="checkbox" name="acepta1" /> <span>Acepto ser notificado por correo electrónico sobre la atención de mi reclamo. *</span></label>
+                <label class="lb-check"><input type="checkbox" name="acepta2" /> <span>Acepto el tratamiento de mis datos personales según la <a href="#" target="_blank" rel="noopener">Política de Privacidad</a>. *</span></label>
+                <!-- Campo oculto anti-robot -->
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
+              </div>
+              <p class="lb-legal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante INDECOPI. El proveedor responde en un plazo no mayor a 15 días hábiles.</span></p>
+            </div>
+
+            <div class="lb-actions">
+              <p class="lb-msg" id="lbMsg" role="alert"></p>
+              <button type="reset" class="btn btn--outline" data-i18n="lb.clear">Limpiar</button>
+              <button type="submit" class="btn btn--red" data-i18n="lb.send">Enviar reclamo</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ================= FC-16 · CONSULTAR ================= -->
+        <div class="lb__pan" role="tabpanel" id="lb-consultar" aria-labelledby="tab-consultar" hidden>
+          <form class="lb-card" id="lbQuery" novalidate>
+            <div class="lb-q">
+              <label class="lb-f"><span>Código de la hoja de reclamación <i>*</i></span><input name="cod" placeholder="FCCA-2026-000000" autocapitalize="characters" spellcheck="false" /></label>
+              <label class="lb-f"><span>N.º de documento <i>*</i></span><input name="doc" inputmode="numeric" /></label>
+              <button type="submit" class="btn btn--red" data-i18n="lb.query">Consultar</button>
+            </div>
+            <p class="lb-demo">Sin usuario ni contraseña. Tras 5 consultas fallidas se bloquea 15 minutos. Demo: <code>FCCA-2026-000118</code> / <code>45871236</code> (en evaluación) · <code>FCCA-2026-000117</code> / <code>70214598</code> (resuelto).</p>
+          </form>
+          <div class="lb-card" id="lbResult" hidden></div>
+        </div>
+
+        <!-- ================= FC-17 · RECLAMOS REGISTRADOS ================= -->
+        <div class="lb__pan" role="tabpanel" id="lb-registrados" aria-labelledby="tab-registrados" hidden>
+          <div class="lb-card">
+            <form class="lb-filters" id="lbFilters">
+              <label class="lb-f"><span>Año</span><select name="anio"></select></label>
+              <label class="lb-f"><span>Estado</span><select name="estado"><option value="">Todos</option><option value="RCB">Recibido</option><option value="EVA">En evaluación</option><option value="RSL">Resuelto</option><option value="CER">Cerrado</option></select></label>
+              <label class="lb-f"><span>Tipo</span><select name="tipo"><option value="">Todos</option><option>Reclamo</option><option>Queja</option></select></label>
+              <p id="lbCount"></p>
+            </form>
+            <table class="lb-table">
+              <thead><tr><th>Código</th><th>Consumidor</th><th>Tipo</th><th>Bien o servicio</th><th>Estado</th><th>Registro</th></tr></thead>
+              <tbody id="lbRows"></tbody>
+            </table>
+            <div class="lb-pager" id="lbPager"></div>
+          </div>
+          <p class="lb-note">Los datos del consumidor se muestran enmascarados (solo iniciales). Incluye los reclamos históricos migrados.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ===================================================== -->
+  <!-- FOOTER (global) · Configuración general › Footer (A-02)-->
+  <!-- ===================================================== -->
+  <footer class="footer">
+    <div class="footer__stripe"></div>
+    <img class="footer__mark" src="assets/isotipo.png" alt="" aria-hidden="true" />
+
+    <div class="container footer__main">
+      <!-- Logo blanco + texto corto (editable ES/EN) -->
+      <div class="footer__brand">
+        <img src="assets/logo-fcca-white.png" alt="FCCA Ferrocarril Central Andino S.A." />
+        <p data-i18n="footer.text">Operamos el Ferrocarril Central: transporte ferroviario de carga y la ruta turística Lima – Huancayo – Lima, el tren más alto de América.</p>
+      </div>
+
+      <!-- FCCA Enlaces (URL configurable de cada enlace) -->
+      <nav aria-label="FCCA Enlaces">
+        <h4>FCCA Enlaces</h4>
+        <ul class="footer__links">
+          <li><a href="index.html" data-i18n="nav.home">Inicio</a></li>
+          <li><a href="nosotros.html" data-i18n="nav.about">Nosotros</a></li>
+          <li><a href="#" data-i18n="cta.buy">Comprar pasajes</a></li>
+          <li><a href="servicios-corporativos.html" data-i18n="nav.corporate">Servicios Corporativos</a></li>
+          <li><a href="noticias.html" data-i18n="nav.news">Noticias</a></li>
+          <li><a href="contactenos.html" data-i18n="nav.contact">Contáctenos</a></li>
+          <li><a href="#" data-i18n="footer.faq">Preguntas frecuentes</a></li>
+          <li><a href="#" data-i18n="footer.terms">Términos y condiciones</a></li>
+          <li><a href="#" data-i18n="footer.report">Buzón de denuncias</a></li>
+          <li><a href="#" data-i18n="footer.privacy">Política de privacidad</a></li>
+          <!-- Enlace discreto al login del Gestor de Reclamaciones (mismo botón Intranet de FVCA) -->
+          <li><a href="../Ferrovias WEB_v2/gestor-reclamaciones/ingreso.html" class="footer__intranet" data-fvca-login target="_blank" rel="noopener" data-i18n="footer.intranet">Intranet (Gestor de Reclamaciones)</a></li>
+        </ul>
+      </nav>
+
+      <!-- Contáctenos -->
+      <div>
+        <h4 data-i18n="nav.contact">Contáctenos</h4>
+        <ul class="footer__contact">
+          <li><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <span>Av. Circunvalación Golf Los Incas 170, Edificio MORE, Of. 302, Santiago de Surco, Lima</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            <a href="tel:+5113905858">(01) 390-5858 anx. 222</a></li>
+          <li><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>
+            <a href="https://wa.me/51989016789" target="_blank" rel="noopener">WhatsApp +51 989 016 789</a></li>
+          <li><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+            <a href="mailto:informes@fcca.com.pe">informes@fcca.com.pe</a></li>
+        </ul>
+      </div>
+
+      <!-- Síguenos -->
+      <div>
+        <h4 data-i18n="footer.follow">Síguenos</h4>
+        <ul class="social">
+          <li><a href="https://www.facebook.com/FCCAPeruoficial" target="_blank" rel="noopener" aria-label="Facebook" class="s-fb">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a></li>
+          <li><a href="https://www.instagram.com/fcca.pe" target="_blank" rel="noopener" aria-label="Instagram" class="s-ig">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/company/69013716" target="_blank" rel="noopener" aria-label="LinkedIn" class="s-in">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+          <li><a href="#" aria-label="YouTube" class="s-yt">
+            <svg viewBox="0 0 24 24"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Libro de Reclamaciones + Aceptamos (medios de pago) -->
+    <div class="container footer__legal">
+      <!-- Libro de Reclamaciones (consumidores): hoja de reclamación INDECOPI de FCCA (FC-15 a FC-17).
+           El personal entra al Gestor de Reclamaciones (alojado en Ferrovías) con el enlace Intranet de la columna FCCA Enlaces. -->
+      <a href="libro-de-reclamaciones.html" class="claims">
+        <svg viewBox="0 0 24 24"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M18 20h2V7M8 9h6M8 13h6"/></svg>
+        <span><span data-i18n="footer.claims">Libro de Reclamaciones</span><small>Conforme al D.S. 011-2011-PCM</small></span>
+      </a>
+      <div class="pay">
+        <span data-i18n="footer.pay">ACEPTAMOS</span>
+        <!-- Logos de medios de pago (assets/pagos). Reemplazar por los archivos
+             oficiales de cada marca antes de publicar. -->
+        <ul aria-label="Medios de pago">
+          <li><img src="assets/pagos/visa.svg" alt="Visa" width="58" height="40" loading="lazy" /></li>
+          <li><img src="assets/pagos/mastercard.svg" alt="Mastercard" width="58" height="40" loading="lazy" /></li>
+          <li><img src="assets/pagos/amex.svg" alt="American Express" width="58" height="40" loading="lazy" /></li>
+          <li><img src="assets/pagos/diners.svg" alt="Diners Club International" width="58" height="40" loading="lazy" /></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Franja inferior en rojo de marca -->
+    <div class="footer__bottom-band">
+      <div class="container footer__bottom">
+        <span>© <span id="year">2026</span> Ferrocarril Central Andino S.A. <span data-i18n="footer.rights">Todos los derechos reservados.</span></span>
+        <span data-i18n="footer.demo">Propuesta de diseño · versión para revisión</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================== -->
+  <!-- VOLVER ARRIBA (global): anillo = avance del scroll     -->
+  <!-- ===================================================== -->
+  <button class="totop" id="toTop" type="button" aria-label="Volver arriba">
+    <svg class="totop__ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="bg" cx="24" cy="24" r="21" />
+      <circle class="fg" id="toTopRing" cx="24" cy="24" r="21" />
+    </svg>
+    <svg class="totop__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <!-- ===================================================== -->
+  <!-- WHATSAPP FLOTANTE (global, número en A-02)             -->
+  <!-- ===================================================== -->
+  <a class="wa" id="waBtn" href="https://wa.me/51989016789" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+    <span data-i18n="wa.label">¿Te ayudamos?</span>
+  </a>
+
+  <!-- Scripts: i18n (textos ES/EN) → invitados (acceso a la Intranet) → entidades (botón flotante) → main (global) -->
+  <script src="js/i18n.js"></script>
+  <script src="js/invitados.js"></script>
+  <script src="js/entidades.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/libro.js"></script>
+</body>
+</html>

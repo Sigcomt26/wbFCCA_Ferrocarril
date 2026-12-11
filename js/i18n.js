@@ -84,6 +84,13 @@ window.FCCA_I18N = (function () {
     'footer.faq': 'FAQ',
     'footer.terms': 'Terms and conditions',
     'footer.claims': 'Complaints Book',
+    // Libro de Reclamaciones (FC-15 a FC-17)
+    'lb.title': 'Complaints <em>Book</em>',
+    'lb.lead': 'File a claim or complaint, check its status with your code and review the registered claims. We answer within 15 business days.',
+    'lb.t1': 'File a claim', 'lb.t2': 'Check my claim', 'lb.t3': 'Registered claims',
+    'lb.sheet': 'Claim form',
+    'lb.s1': 'Consumer identification', 'lb.s2': 'Contracted service', 'lb.s3': 'Claim detail and consumer request',
+    'lb.clear': 'Clear', 'lb.send': 'Send claim', 'lb.query': 'Check',
     'footer.report': 'Whistleblower channel',
     'footer.intranet': 'Intranet (Claims Manager)',
     'footer.privacy': 'Privacy policy',
