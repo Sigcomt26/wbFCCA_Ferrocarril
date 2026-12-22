@@ -448,11 +448,11 @@ body::after {
 .social .s-yt { --hover: #ff0000; }
 .social svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Libro de Reclamaciones + medios de pago */
+/* Libro de Reclamaciones (sin «Aceptamos»: retirado a pedido del cliente, dic. 2026) */
 .footer__legal {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 24px;
   flex-wrap: wrap;
   padding-block: 26px;
@@ -472,51 +472,6 @@ body::after {
 .claims:hover { transform: translateY(-2px); color: var(--c-ink) !important; }
 .claims svg { width: 30px; height: 30px; fill: none; stroke: var(--c-red); stroke-width: 1.6; }
 .claims small { display: block; font: 400 .7rem/1.3 var(--f-body); color: var(--c-muted); }
-
-.pay { display: flex; align-items: center; gap: 14px; }
-.pay > span { font: 600 .7rem/1 var(--f-display); letter-spacing: .2em; color: rgba(255, 255, 255, .5); }
-.pay ul { display: flex; align-items: center; gap: 10px; }
-/* Cada logo va en una “tarjeta” blanca del mismo tamaño */
-.pay li {
-  position: relative;
-  width: 58px; height: 40px; /* proporción de tarjeta (58 × 40) */
-  flex: none;
-  padding: 0;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .25);
-  border-radius: 7px;
-  background: #fff;
-  overflow: hidden;
-  cursor: default;
-  /* En reposo: gris y algo transparente para no competir con el footer */
-  filter: grayscale(1);
-  opacity: .7;
-  transition: filter .45s, opacity .45s, transform .4s var(--ease), box-shadow .4s;
-}
-/* Todos los SVG están normalizados a proporción 58:40: llenan la tarjeta por igual */
-.pay img { display: block; width: 100%; height: 100%; }
-
-/* Al pasar el mouse: recupera sus colores originales y sube */
-.pay li:hover {
-  filter: none;
-  opacity: 1;
-  transform: translateY(-4px) scale(1.06);
-  box-shadow: 0 12px 22px -10px rgba(0, 0, 0, .7);
-}
-/* Brillo diagonal que cruza el logo */
-.pay li::after {
-  content: '';
-  position: absolute;
-  top: 0; bottom: 0; left: -60%;
-  width: 40%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent);
-  transform: skewX(-20deg);
-  pointer-events: none;
-}
-.pay li:hover::after { animation: payShine .7s .15s var(--ease) forwards; }
-@keyframes payShine {
-  0% { left: -60%; }
-  100% { left: 130%; }
-}
 
 .footer__bottom-band { background: var(--c-red); color: rgba(255, 255, 255, .85); }
 .footer__bottom {

@@ -95,7 +95,6 @@ window.FCCA_I18N = (function () {
     'footer.intranet': 'Intranet (Claims Manager)',
     'footer.privacy': 'Privacy policy',
     'footer.follow': 'Follow us',
-    'footer.pay': 'WE ACCEPT',
     'footer.rights': 'All rights reserved.',
     'footer.demo': 'Design proposal · review version',
 

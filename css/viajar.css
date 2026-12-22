@@ -17,6 +17,8 @@
 
 /* Datos prácticos (temporada, duración, altura, abrigo) */
 .tips { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 34px 0 36px; }
+/* A-11: de 1 a 8 tarjetas administrables; si quedan impares, la última ocupa todo el ancho */
+.tips li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .tips li {
   display: flex;
   gap: 14px;
